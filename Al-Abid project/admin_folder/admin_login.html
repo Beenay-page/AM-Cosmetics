@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login - Al Abid Cosmetic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="../admin_folder/css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Admin Login</h2>
+        <form id="admin-login-form" autocomplete="off">
+      <label>Email</label>
+      <input type="email" placeholder="Enter Admin Email" id="admin-email" autocomplete="off" autocorrect="off" autocapitalize="none" oninput="checkForAdminWord(this)" required>
+      <label>Password</label>
+      <div class="password-container">
+        <input type="password" placeholder="Admin Password" id="admin-password" autocomplete="off" autocorrect="off" autocapitalize="none" required>
+        <i class="fas fa-eye toggle-password" data-target="admin-password"></i>
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <p id="errorMsg" style="color:red;"></p>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="../admin_folder/config.js"></script>
+
+  <script>
+    const auth = firebase.auth();
+    const adminEmail = "malaikaashfaq.official@gmail.com"; // only your admin account
+
+    // For development/testing, page is visible by default
+    // In production, hide and show only on Ctrl+Shift+A
+    let isHidden = false; // Set to true in production
+
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+        isHidden = false;
+        document.body.style.display = 'block';
+        document.querySelector('.auth-container').style.display = 'block';
+      }
+    });
+
+    // Initially hide the form if isHidden is true
+    document.addEventListener('DOMContentLoaded', function() {
+      if (isHidden) {
+        document.body.style.display = 'none';
+      }
+    });
+
+    // Function to check for "admin" word
+    function checkForAdminWord(input) {
+      const value = input.value.toLowerCase();
+      if (value.includes("admin")) {
+        input.setCustomValidity("You cannot use the word 'admin' in email.");
+        input.reportValidity();
+      } else {
+        input.setCustomValidity("");
+      }
+    }
+
+    // Toggle password visibility
+    document.querySelector('.toggle-password').addEventListener('click', function() {
+      const targetId = this.getAttribute('data-target');
+      const passwordInput = document.getElementById(targetId);
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      this.classList.toggle('fa-eye');
+      this.classList.toggle('fa-eye-slash');
+    });
+
+    document.getElementById("admin-login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value.trim();
+
+      if (!email || !password) {
+        document.getElementById("errorMsg").textContent = "All fields are required.";
+        return;
+      }
+
+      if (email.toLowerCase().includes("admin")) {
+        document.getElementById("errorMsg").textContent = "You cannot use the word 'admin' in email.";
+        return;
+      }
+
+      auth.signInWithEmailAndPassword(email, password)
+        .then((userCred) => {
+          const user = userCred.user;
+          if (user.email === adminEmail) {
+            window.location.href = "admindashboard.html";
+          } else {
+            document.getElementById("errorMsg").textContent = "Access denied: not an admin.";
+            auth.signOut();
+          }
+        })
+        .catch((error) => {
+          document.getElementById("errorMsg").textContent = error.message;
+        });
+    });
+  </script>
+</body>
+</html>

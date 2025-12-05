@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Abid Cosmetic - Admin Dashboard</title>
+    <link rel="stylesheet" href="../admin_folder/css/style.css">
+</head>
+<body>
+
+    <!-- Admin Login -->
+    <div id="admin-login-container" class="auth-container">
+        <h2>Admin Login</h2>
+        <form id="admin-login-form">
+            <label>Email</label>
+            <input type="email" placeholder=" Enter Admin Email" id="admin-email" required>
+            <label>Password</label>
+            <input type="password" placeholder="Admin Password" id="admin-password" required>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <p id="errorMsg" style="color:red;"></p>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard-container" class="admin-container hidden">
+        <aside class="sidebar">
+            <h2>Admin Panel</h2>
+            <ul>
+                <li><a href="#" id="dashboard-link" class="active">Dashboard</a></li>
+                <li><a href="#" id="manage-products-link">Manage Products</a></li>
+                <li><a href="#" id="view-orders-link">View Orders</a></li>
+                <li><a href="#" id="analytics-link">Analytics</a></li>
+                <li><a href="#" id="logout-link">Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <section id="dashboard-section" class="dashboard-section">
+                <h2>Dashboard</h2>
+                <div class="analytics-cards">
+                    <div class="card">
+                        <h3>Total Sales</h3>
+                        <p id="total-sales">$0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Users</h3>
+                        <p id="total-users">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Products</h3>
+                        <p id="total-products">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Total Orders</h3>
+                        <p id="total-orders">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="manage-products-section" class="manage-products-section hidden">
+                <h2>Manage Products</h2>
+                <button id="add-product-btn" class="btn">Add New Product</button>
+                <table id="products-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="view-orders-section" class="view-orders-section hidden">
+                <h2>View Orders</h2>
+                <table id="orders-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Orders will be loaded here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="analytics-section" class="analytics-section hidden">
+                <h2>Analytics</h2>
+                <div class="analytics-cards">
+                    <div class="card">
+                        <h3>Monthly Revenue</h3>
+                        <p id="monthly-revenue">$0</p>
+                    </div>
+                    <div class="card">
+                        <h3>New Users</h3>
+                        <p id="new-users">0</p>
+                    </div>
+                    <div class="card">
+                        <h3>Top Product</h3>
+                        <p id="top-product">None</p>
+                    </div>
+                    <div class="card">
+                        <h3>Avg Order Value</h3>
+                        <p id="avg-order-value">$0</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Product</h2>
+            <form id="add-product-form">
+                <label for="product-name">Name:</label>
+                <input type="text" id="product-name" name="name" required>
+
+                <label for="product-price">Price:</label>
+                <input type="number" id="product-price" name="price" step="0.01" required>
+
+                <label for="product-category">Category:</label>
+                <input type="text" id="product-category" name="category" required>
+
+                <label for="product-description">Description:</label>
+                <textarea id="product-description" name="description" required></textarea>
+
+                <label for="product-image">Image:</label>
+                <input type="file" id="product-image" name="image" accept="image/*" required>
+
+                <button type="submit" class="btn">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+
+<script src="../admin_folder/admin.js"></script>
+<script src="../admin_folder/config.js"></script>
+
+</body>
+</html>

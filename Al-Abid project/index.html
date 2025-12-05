@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Abid Cosmetics</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
+</head>
+<body>
+
+    <!-- Advertisement Banner -->
+    <div class="ad-banner">
+        <div class="ad-content">
+            <span class="ad-text">🎉 LIMITED TIME OFFER: Get 30% OFF on all perfumes and skincare products! Use code: MYSTIC30</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+
+    <header>
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="images/logo.svg" alt="AM Cosmetic Logo" class="logo">
+                <h1>Al-Abid Cosmetics</h1>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="header-search">
+                <input type="text" id="header-search-input" placeholder="Search products..." aria-label="Search">
+                <i class="fas fa-search search-icon-inside"></i>
+            </div>
+
+            <!-- Icons on right -->
+            <div class="icons">
+            <!-- Hamburger menu -->
+            <div id="menu-btn" title="manu" class="fas fa-bars"></div>
+            <!-- Heart icon -->
+            <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
+            <!-- Shopping cart -->
+            <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
+            <!-- User icon -->
+            <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+        </div>
+    </div>
+
+
+
+    <!-- Vertical Sidebar -->
+    <nav class="hamburger-menu">
+        <div class="sidebar-header">
+            <!-- Background image placeholder -->
+            <div class="sidebar-bg"></div>
+        </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#best-sellers">Best-Sellers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#blogs">Blog</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+            </ul>
+        <div id="close-hamburger-menu" class="fas fa-times"></div>
+    </nav>
+
+    <!-- Overlay for navbar -->
+    <div class="navbar-overlay"></div>
+</header>
+
+<main>
+
+    <!-- <header> -->
+        <!-- <div class="icons"> -->
+    <!-- Hamburger menu -->
+    <!-- <div id="menu-btn" class="fas fa-bars"></div> -->
+
+    <!-- Search icon (optional) -->
+    <!-- <div id="search-btn" class="fas fa-search"></div> -->
+
+    <!-- Heart / Favorite icon -->
+    <!-- <a href="#" class="fas fa-heart"></a> -->
+
+    <!-- Shopping cart / Add to cart icon -->
+    <!-- <a href="#" class="fas fa-shopping-cart"></a>
+</div>
+        <div class="nav-container"> -->
+            <!-- put this inside .nav-container (header) -->
+<!-- User icon: goes to login_signup page
+<a id="user-btn" href="login_signup.html" title="Login / Signup" aria-label="Login or Signup">
+  <i class="fas fa-user-circle"></i>
+</a>
+            <div class="logo-section">
+                <img src="images\logo.svg" alt="AM Cosmetic Logo" class="logo">
+                <h1>Al-Abid Cosmetics</h1>
+            </div>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="login_signup.html">Login/Signup</a>
+            </nav>
+        </div>
+    </header> -->
+
+    <!-- Hero Section -->
+    <!-- <section class="hero">
+        <div class="hero-content">
+            <video class="hero" id="home" src="images/videowebpage.mp4" autoplay loop muted></video>
+            <h2>Premium Beauty & Cosmetic Collection</h2>
+            <p>Discover luxury perfumes, essential oils, nail paints, and skincare products crafted for your beauty needs</p>
+            <a href="products.html" class="btn-primary">Explore Collection</a>
+
+        
+       
+        </div>
+    </section> -->
+
+    
+        <section id="home" class="hero">
+            <video src="images/videowebpage.mp4" autoplay loop muted></video>
+            <!--<h1 style="font-family: balmoral script;">Mystic Glam</h1>-->
+            <h1>Mystic Glam</h1>
+            <h2><i>" Elevate Your Look, Embrace the Mystic "</i></h2>
+            <!-- <video src="videowebpage.mp4" autoplay loop muted></video> -->
+            <button class="btn" onclick="window.location.href='products.html'">Shop  Now</button>
+        </section>
+
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                <div class="product-card" data-category="perfumes" onclick="window.location.href='products.html'">
+                    <img src="images/pe3.jpeg" alt="Luxury Perfume">
+                    <h3>Royal Perfume Collection</h3>
+                    <p class="price">$45.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="product-card" data-category="essential oils" onclick="window.location.href='products.html'">
+                    <img src="images/o3.jpeg" alt="Essential Oil">
+                    <h3>Pure Essential Oils</h3>
+                    <p class="price">$25.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="product-card" data-category="nail paints" onclick="window.location.href='products.html'">
+                    <img src="images/n2.jpeg" alt="Nail Paint">
+                    <h3>Premium Nail Paints</h3>
+                    <p class="price">$12.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <!-- <div class="product-card" data-category="skincare" onclick="window.location.href='products.html'">
+                    <img src="images/veseline.jpg" alt="Vaseline">
+                    <h3>Moisturizing Vaseline</h3>
+                    <p class="price">$8.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    
+<!-- best sellers Section -->
+<section class="new-arrivals" id="best-sellers">
+    <div class="container">
+        <h2 class="section-title">Best-Sellers</h2>
+        <div class="product-grid-wrapper">
+            <div class="product-grid" id="arrivals-grid">
+                <!-- Products will be dynamically loaded here based on popularity -->
+            </div>
+
+            <!-- Scroll Buttons -->
+            <button class="scroll-btn scroll-left" id="scroll-left" title="Scroll Left">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="scroll-btn scroll-right" id="scroll-right" title="Scroll Right">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- New Arrivals Section Ends -->
+
+<!-- Blogs Section -->
+<section class="blogs" id="blogs">
+    <div class="container">
+        <h2 class="section-title">Our Daily Blogs</h2>
+        <div class="product-grid-wrapper">
+            <div class="product-grid" id="blogs-grid">
+                <!-- Blog Card 1 -->
+                <div class="product-card blog-card">
+                    <img src="images/model1 (3).jpeg" alt="Summer Makeup Trends">
+                    <div class="product-info">
+                        <p class="product-category">Beauty Tips</p>
+                        <h3>Top 10 Summer Makeup Trends 2024</h3>
+                        <p>From dewy skin to bold neon eyeshadows, discover the makeup trends that will keep you looking fresh.</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> by admin</span>
+                            <span><i class="fas fa-clock"></i> 21st may, 2021</span>
+                        </div>
+                        <a href="blog-summer-makeup.html" class="btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div class="product-card blog-card">
+                    <img src="images/model1 (18).jpeg" alt="Essential Oils for Skin">
+                    <div class="product-info">
+                        <p class="product-category">Skincare</p>
+                        <h3>How Essential Oils Can Transform Your Skin</h3>
+                        <p>Unlock the power of nature with essential oils. Learn which oils work best for acne, aging, and hydration concerns.</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> by admin</span>
+                            <span><i class="fas fa-clock"></i> 21st may, 2021</span>
+                        </div>
+                        <a href="blog-essential-oils.html" class="btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div class="product-card blog-card">
+                    <img src="images/p10.jpeg" alt="Nail Art Ideas">
+                    <div class="product-info">
+                        <p class="product-category">Nail Care</p>
+                        <h3>Creative Nail Art Ideas for Every Mood</h3>
+                        <p>Whether you're feeling minimalist or maximalist, we've got the perfect nail art tutorial for your next manicure session.</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> by admin</span>
+                            <span><i class="fas fa-clock"></i> 21st may, 2021</span>
+                        </div>
+                        <a href="blog-nail-art.html" class="btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 4 -->
+                <div class="product-card blog-card">
+                    <img src="images/p7.jpeg" alt="Skincare Routines">
+                    <div class="product-info">
+                        <p class="product-category">Skincare</p>
+                        <h3>Complete Skincare Guide for Different Skin Types</h3>
+                        <p>Confused about which products to use? Get personalized skincare routines for dry, oily, combination, and sensitive skin.</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> by admin</span>
+                            <span><i class="fas fa-clock"></i> 21st may, 2021</span>
+                        </div>
+                        <a href="blog-skincare-guide.html" class="btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 5 -->
+                <div class="product-card blog-card">
+                    <img src="images/p3.jpeg" alt="Perfume Layering">
+                    <div class="product-info">
+                        <p class="product-category">Fragrance</p>
+                        <h3>Master the Art of Perfume Layering</h3>
+                        <p>Create your signature scent by learning how to layer different fragrances for a complex, long-lasting aroma.</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> by admin</span>
+                            <span><i class="fas fa-clock"></i> 21st may, 2021</span>
+                        </div>
+                        <a href="blog-perfume-layering.html" class="btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog Card 6 -->
+                <div class="product-card blog-card">
+                    <img src="images/p1.jpeg" alt="Natural Beauty Hacks">
+                    <div class="product-info">
+                        <p class="product-category">DIY Beauty</p>
+                        <h3>10 Natural Beauty Hacks Using Kitchen Ingredients</h3>
+                        <p>Transform your kitchen staples into powerful beauty treatments. Save money and go green.</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> by admin</span>
+                            <span><i class="fas fa-clock"></i> 21st may, 2021</span>
+                        </div>
+                        <a href="blog-natural-hacks.html" class="btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Buttons -->
+            <button class="scroll-btn scroll-left" id="blogs-scroll-left" title="Scroll Left">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="scroll-btn scroll-right" id="blogs-scroll-right" title="Scroll Right">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <i class="fas fa-spray-can"></i>
+                    <h3>Perfumes</h3>
+                    <p>Luxury fragrances for every occasion</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Essential Oils</h3>
+                    <p>Natural oils for aromatherapy</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Nail Paints</h3>
+                    <p>Vibrant colors for beautiful nails</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Skincare</h3>
+                    <p>Complete skincare solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to get special offers and new product updates</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Al-Abid Cosmetics</h3>
+                    <p>Premium beauty products for your daily needs</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Catalogue</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Email: abidail1079@gmail.com</p>
+                    <p>Phone: +92 107935547</p>
+                    <div class="footer-social-icons">
+                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Navigation Buttons -->
+    <div class="scroll-nav">
+        <button id="back-to-top" class="scroll-btn" title="Back to Top" aria-label="Back to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button id="go-to-bottom" class="scroll-btn" title="Go to Bottom" aria-label="Go to Bottom">
+            <i class="fas fa-arrow-down"></i>
+        </button>
+    </div>
+
+    <script src="js/cart.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

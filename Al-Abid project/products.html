@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Abid Cosmetics</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="images/logo.svg" alt="AM Cosmetic Logo" class="logo">
+                <h1>Al-Abid Cosmetics</h1>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="header-search">
+                <input type="text" id="header-search-input" placeholder="Search products..." aria-label="Search">
+                <i class="fas fa-search search-icon-inside"></i>
+            </div>
+
+            <!-- Icons on right -->
+            <div class="icons">
+                <!-- Hamburger menu -->
+            <div id="menu-btn" title="manu" class="fas fa-bars"></div>                <!-- Heart icon -->
+                <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
+                <!-- Shopping cart -->
+                <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
+                <!-- User icon -->
+                <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+            </div>
+        </div>
+
+        <!-- Vertical Sidebar -->
+        <nav class="hamburger-menu">
+            <div class="sidebar-header">
+                <!-- Background image placeholder -->
+                <div class="sidebar-bg"></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#best-sellers">Best-seller</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html#blogs">Blog</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+            </ul>
+            <div id="close-hamburger-menu" class="fas fa-times"></div>
+        </nav>
+
+        <!-- Overlay for navbar -->
+        <div class="navbar-overlay"></div>
+    </header>
+
+    <main>
+        <!--
+    <header>
+        <div class="nav-container">
+            <div class="logo-section">
+                <img src="images\logo.svg" alt="AM Cosmetic Logo" class="logo">
+                <h1>Al-Abid Cosmetics</h1>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="products.html" class="active">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="login_signup.html">Login/Signup</a>
+            </nav>
+        </div>
+    </header>
+    
+    -->
+
+
+
+        <!-- Catalogue Section -->
+        <section class="catalogue">
+            <div class="container">
+                <h1 class="section-title">Our Complete Products</h1>
+
+                <!-- Filter Section -->
+                <div class="filter-section">
+                    <h3>Filter Products</h3>
+                    <div class="filter-options">
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                            <option value="perfume">Perfumes</option>
+                            <option value="oil">Essential Oils</option>
+                            <option value="nail">Nail Paints</option>
+                            <option value="skincare">Skincare</option>
+                            <option value="beauty products">Beauty Products</option>
+                        </select>
+                        <select id="price-filter">
+                            <option value="all">All Prices</option>
+                            <option value="0-20">$0 - $20</option>
+                            <option value="20-50">$20 - $50</option>
+                            <option value="50+">$50+</option>
+                        </select>
+                        <input type="text" id="search-filter" placeholder="Search products...">
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid">
+                    <!-- Featured Products from index.html -->
+                    <div class="product-card" data-category="perfume" data-price="45.99">
+                        <div class="image-container">
+                            <img src="images/perfume3.jpg" alt="Luxury Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Royal Perfume </h3>
+                        <p class="price">$45.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="25.99">
+                        <div class="image-container">
+                            <img src="images/oil.jpg" alt="Essential Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Pure Essential Oils</h3>
+                        <p class="price">$25.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="12.99">
+                        <div class="image-container">
+                            <img src="images/nailpaint5.jpg" alt="Nail Paint">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Premium Nail Paints</h3>
+                        <p class="price">$12.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="8.99">
+                        <div class="image-container">
+                            <img src="images/veseline.jpg" alt="Vaseline">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Moisturizing Vaseline</h3>
+                        <p class="price">$8.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <!-- Best-Sellers from index.html -->
+                    <div class="product-card" data-category="perfume" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/1.jfif" alt="Radiant Glow Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Radiant Glow Perfume</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/2.jpg" alt="Pure Essential Oil Blend">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Pure Essential Oil Blend</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/3.jpg" alt="Vibrant Nail Paint Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Vibrant Nail Paint Set</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/4.jpg" alt="Hydrating Skincare Cream">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Hydrating Skincare Cream</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/5.jpg" alt="Luxe Lip Gloss Palette">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Luxe Lip Gloss Palette</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/6.jpg" alt="Anti-Aging Serum">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Anti-Aging Serum</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/7.jpg" alt="Eyeshadow Collection">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Eyeshadow Collection</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/8.jfif" alt="Foundation & Primer Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Foundation & Primer Set</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <!-- Additional Products -->
+
+                    <!-- Additional Products -->
+                    <div class="product-card" data-category="perfume" data-price="55.99">
+                        <div class="image-container">
+                            <img src="images/9.jfif" alt="Luxury Fragrance">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Mystic Night Perfume</h3>
+                        <p class="price">$55.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="29.99">
+                        <div class="image-container">
+                            <img src="images/10.jfif" alt="Lavender Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Lavender Essential Oil</h3>
+                        <p class="price">$29.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="22.99">
+                        <div class="image-container">
+                            <img src="images/nailpaint1.jpg" alt="Nail Polish Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Matte Finish Nail Paints</h3>
+                        <p class="price">$22.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="19.99">
+                        <div class="image-container">
+                            <img src="images/12.jfif" alt="Facial Cleanser">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Gentle Facial Cleanser</h3>
+                        <p class="price">$19.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="39.99">
+                        <div class="image-container">
+                            <img src="images/13.jfif" alt="Makeup Kit">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Complete Makeup Kit</h3>
+                        <p class="price">$39.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="perfume" data-price="75.99">
+                        <div class="image-container">
+                            <img src="images/14 perfume.jfif" alt="Designer Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Designer Luxury Perfume</h3>
+                        <p class="price">$75.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="32.99">
+                        <div class="image-container">
+                            <img src="images/14.jfif" alt="Tea Tree Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Tea Tree Essential Oil</h3>
+                        <p class="price">$32.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="14.99">
+                        <div class="image-container">
+                            <img src="images/15.jfif" alt="Nail Tools">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Professional Nail Tools Set</h3>
+                        <p class="price">$14.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="24.99">
+                        <div class="image-container">
+                            <img src="images/lotion.jpg" alt="Body Lotion">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Hydrating Body Lotion</h3>
+                        <p class="price">$24.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="45.99">
+                        <div class="image-container">
+                            <img src="images/17.jfif" alt="Hair Care Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Complete Hair Care Set</h3>
+                        <p class="price">$45.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <!-- More Additional Products -->
+                    <div class="product-card" data-category="perfume" data-price="42.99">
+                        <div class="image-container">
+                            <img src="images/18.jfif" alt="Floral Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Floral Blossom Perfume</h3>
+                        <p class="price">$42.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="27.99">
+                        <div class="image-container">
+                            <img src="images/19.jfif" alt="Eucalyptus Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Eucalyptus Essential Oil</h3>
+                        <p class="price">$27.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="16.99">
+                        <div class="image-container">
+                            <img src="images/nailpaint5.jpg" alt="Glitter Nail Paint">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Glitter Nail Paints</h3>
+                        <p class="price">$16.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="21.99">
+                        <div class="image-container">
+                            <img src="images/21.jfif" alt="Night Cream">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Overnight Repair Cream</h3>
+                        <p class="price">$21.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="35.99">
+                        <div class="image-container">
+                            <img src="images/22.jfif" alt="Skincare Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Daily Skincare Routine Set</h3>
+                        <p class="price">$35.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="perfume" data-price="68.99">
+                        <div class="image-container">
+                            <img src="images/oriental.jfif" alt="Oriental Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Oriental Spice Perfume</h3>
+                        <p class="price">$68.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="31.99">
+                        <div class="image-container">
+                            <img src="images/24.jfif" alt="Peppermint Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Peppermint Essential Oil</h3>
+                        <p class="price">$31.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="19.99">
+                        <div class="image-container">
+                            <img src="images/25.jfif" alt="French Manicure Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>French Manicure Kit</h3>
+                        <p class="price">$19.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="26.99">
+                        <div class="image-container">
+                            <img src="images/26.jfif" alt="Anti-Aging Cream">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Anti-Aging Face Cream</h3>
+                        <p class="price">$26.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="49.99">
+                        <div class="image-container">
+                            <img src="images/27.jfif" alt="Nail Care Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Complete Nail Care Set</h3>
+                        <p class="price">$49.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="perfume" data-price="52.99">
+                        <div class="image-container">
+                            <img src="images/28.jfif" alt="Citrus Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Citrus Fresh Perfume</h3>
+                        <p class="price">$52.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="28.99">
+                        <div class="image-container">
+                            <img src="images/29.jfif" alt="Chamomile Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Chamomile Essential Oil</h3>
+                        <p class="price">$28.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="13.99">
+                        <div class="image-container">
+                            <img src="images/30.jfif" alt="Nail Stickers">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Decorative Nail Stickers</h3>
+                        <p class="price">$13.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="18.99">
+                        <div class="image-container">
+                            <img src="images/31.jfif" alt="Exfoliating Scrub">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Gentle Exfoliating Scrub</h3>
+                        <p class="price">$18.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="41.99">
+                        <div class="image-container">
+                            <img src="images/32.jfif" alt="Lip Care Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Lip Care Collection</h3>
+                        <p class="price">$41.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="perfume" data-price="62.99">
+                        <div class="image-container">
+                            <img src="images/33.jfif" alt="Woody Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Woody Earth Perfume</h3>
+                        <p class="price">$62.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="34.99">
+                        <div class="image-container">
+                            <img src="images/34.jfif" alt="Jasmine Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Jasmine Essential Oil</h3>
+                        <p class="price">$34.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="25.99">
+                        <div class="image-container">
+                            <img src="images/35.jfif" alt="Gel Nail Kit">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Home Gel Nail Kit</h3>
+                        <p class="price">$25.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="23.99">
+                        <div class="image-container">
+                            <img src="images/36.jfif" alt="Moisture Mask">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Hydrating Face Mask</h3>
+                        <p class="price">$23.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="38.99">
+                        <div class="image-container">
+                            <img src="images/37.jfif" alt="Eye Care Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Eye Care Collection</h3>
+                        <p class="price">$38.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="perfume" data-price="59.99">
+                        <div class="image-container">
+                            <img src="images/38.jfif" alt="Vanilla Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Vanilla Dream Perfume</h3>
+                        <p class="price">$59.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="36.99">
+                        <div class="image-container">
+                            <img src="images/39.jfif" alt="Bergamot Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Bergamot Essential Oil</h3>
+                        <p class="price">$36.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="17.99">
+                        <div class="image-container">
+                            <img src="images/nailpaint1.jpg" alt="Neon Nail Paints">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Neon Glow Nail Paints</h3>
+                        <p class="price">$17.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="29.99">
+                        <div class="image-container">
+                            <img src="images/41.jfif" alt="Vitamin C Serum">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Vitamin C Brightening Serum</h3>
+                        <p class="price">$29.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="43.99">
+                        <div class="image-container">
+                            <img src="images/42.jfif" alt="Bronzer Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Bronzer & Highlighter Set</h3>
+                        <p class="price">$43.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="perfume" data-price="47.99">
+                        <div class="image-container">
+                            <img src="images/43.jfif" alt="Ocean Breeze Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Ocean Breeze Perfume</h3>
+                        <p class="price">$47.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="33.99">
+                        <div class="image-container">
+                            <img src="images/44.jfif" alt="Lemon Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Lemon Essential Oil</h3>
+                        <p class="price">$33.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="21.99">
+                        <div class="image-container">
+                            <img src="images/45.jfif" alt="Nail Art Kit">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Nail Art Design Kit</h3>
+                        <p class="price">$21.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="27.99">
+                        <div class="image-container">
+                            <img src="images/46.jfif" alt="Toner">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Refreshing Face Toner</h3>
+                        <p class="price">$27.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="beauty products" data-price="52.99">
+                        <div class="image-container">
+                            <img src="images/47.jfif" alt="Mascara Set">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Volume Mascara Collection</h3>
+                        <p class="price">$52.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <!-- Existing products from products.html -->
+                    <div class="product-card" data-category="perfume" data-price="65.99">
+                        <div class="image-container">
+                            <img src="images/perfume6.jpg" alt="Elite Perfume">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Elite Perfume Collection</h3>
+                        <p class="price">$65.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="oil" data-price="35.99">
+                        <div class="image-container">
+                            <img src="images/oil2.jpg" alt="Rose Oil">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Herbal Hair Oil</h3>
+                        <p class="price">$35.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="nail" data-price="18.99">
+                        <div class="image-container">
+                            <img src="images/50.jfif" alt="Nail Kit">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Nail Paint cleaner</h3>
+                        <p class="price">$18.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+
+                    <div class="product-card" data-category="skincare" data-price="15.99">
+                        <div class="image-container">
+                            <img src="images/51.jfif" alt="Face Cream">
+                            <div class="zoom-controls">
+                                <button class="zoom-btn zoom-in">+</button>
+                                <button class="zoom-btn zoom-out">-</button>
+                            </div>
+                        </div>
+                        <h3>Nourishing Face Cream</h3>
+                        <p class="price">$15.99</p>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Al-Abid Cosmetics</h3>
+                        <p>Premium beauty products for your daily needs</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="products.html">Catalogue</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Info</h3>
+                        <p>Email: abidail1079@gmail.com</p>
+                        <p>Phone: +92 107935547</p>
+                        <div class="footer-social-icons">
+                            <a href="https://www.instagram.com/alabidcosmetics" target="_blank"
+                                rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Facebook" aria-label="Follow us on Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Twitter" aria-label="Follow us on Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="YouTube" aria-label="Subscribe to our YouTube channel">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script type="module" src="script.js"></script>
+</body>
+
+</html>
