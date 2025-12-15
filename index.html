@@ -43,8 +43,23 @@
             <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
             <!-- Shopping cart -->
             <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
-            <!-- User icon -->
-            <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+            <!-- User icon dropdown -->
+            <div id="user-dropdown" class="user-dropdown">
+                <div id="user-btn" class="user-btn" title="User Menu">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div id="user-menu" class="user-menu">
+                    <a href="login_signup.html" id="login-signup-option" class="dropdown-item">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </a>
+                    <a href="profile.html" id="profile-option" class="dropdown-item" style="display: none;">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                    <a href="#" id="logout-option" class="dropdown-item" style="display: none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -140,19 +155,19 @@
                     <img src="images/pe3.jpeg" alt="Luxury Perfume">
                     <h3>Royal Perfume Collection</h3>
                     <p class="price">$45.99</p>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <button class="add-to-cart" onclick="requireAuth(() => addToCart('perfume1'))">Add to Cart</button>
                 </div>
                 <div class="product-card" data-category="essential oils" onclick="window.location.href='products.html'">
                     <img src="images/o3.jpeg" alt="Essential Oil">
                     <h3>Pure Essential Oils</h3>
                     <p class="price">$25.99</p>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <button class="add-to-cart" onclick="requireAuth(() => addToCart('oil1'))">Add to Cart</button>
                 </div>
                 <div class="product-card" data-category="nail paints" onclick="window.location.href='products.html'">
                     <img src="images/n2.jpeg" alt="Nail Paint">
                     <h3>Premium Nail Paints</h3>
                     <p class="price">$12.99</p>
-                    <button class="add-to-cart">Add to Cart</button>
+                    <button class="add-to-cart" onclick="requireAuth(() => addToCart('nail1'))">Add to Cart</button>
                 </div>
                 <!-- <div class="product-card" data-category="skincare" onclick="window.location.href='products.html'">
                     <img src="images/veseline.jpg" alt="Vaseline">
@@ -391,7 +406,45 @@
         </button>
     </div>
 
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="auth-modal-close" onclick="closeAuthModal()">&times;</span>
+
+            <!-- Login Section -->
+            <div id="login-section">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" required>
+
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" required>
+
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </div>
+
+            <!-- Signup Section -->
+            <div id="signup-section" style="display: none;">
+                <h2>Sign Up</h2>
+                <form id="signup-form">
+                    <label for="signup-email">Email:</label>
+                    <input type="email" id="signup-email" required>
+
+                    <label for="signup-password">Password:</label>
+                    <input type="password" id="signup-password" required>
+
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
     <script src="js/cart.js"></script>
     <script type="module" src="script.js"></script>
+    <script type="module" src="auth.js"></script>
 </body>
 </html>

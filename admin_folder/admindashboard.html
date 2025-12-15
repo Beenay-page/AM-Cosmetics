@@ -28,6 +28,7 @@
             <ul>
                 <li><a href="#" id="dashboard-link" class="active">Dashboard</a></li>
                 <li><a href="#" id="manage-products-link">Manage Products</a></li>
+                <li><a href="#" id="manage-users-link">Manage Users</a></li>
                 <li><a href="#" id="view-orders-link">View Orders</a></li>
                 <li><a href="#" id="analytics-link">Analytics</a></li>
                 <li><a href="#" id="logout-link">Logout</a></li>
@@ -140,6 +141,29 @@
                 <input type="file" id="product-image" name="image" accept="image/*" required>
 
                 <button type="submit" class="btn">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="edit-user-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit User</h2>
+            <form id="edit-user-form">
+                <label for="edit-user-name">Name:</label>
+                <input type="text" id="edit-user-name" name="name" required>
+
+                <label for="edit-user-email">Email:</label>
+                <input type="email" id="edit-user-email" name="email" required>
+
+                <label for="edit-user-role">Role:</label>
+                <select id="edit-user-role" name="role" required>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <button type="submit" class="btn">Update User</button>
             </form>
         </div>
     </div>

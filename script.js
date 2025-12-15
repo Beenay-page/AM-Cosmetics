@@ -1,6 +1,7 @@
 // Al-Abid Cosmetics Website JavaScript
 
 import { auth } from './firebase.js';
+import { saveCart, loadCart, getCurrentUserData, onUserDataChange } from './db-utils.js';
 window.firebaseAuth = auth;
 
 // Product data for dynamic best-sellers
@@ -150,6 +151,25 @@ function showWishlistNotification(message) {
   setTimeout(() => {
     notification.remove();
   }, 3000);
+}
+
+// Function to load cart on page load for authenticated users
+async function loadCartOnPageLoad() {
+  try {
+    const userData = await getCurrentUserData();
+    if (userData && userData.uid) {
+      const cartData = await loadCart(userData.uid);
+      if (cartData && cartData.length > 0) {
+        // Store in localStorage temporarily for compatibility with existing cart display logic
+        localStorage.setItem('cart', JSON.stringify(cartData));
+        // Dispatch cart updated event
+        window.dispatchEvent(new CustomEvent('cartUpdated', { detail: { count: cartData.reduce((s, i) => s + (i.qty || 1), 0) } }));
+      }
+    }
+  } catch (error) {
+    console.error('Error loading cart from Firestore:', error);
+    // Fallback to localStorage if Firestore fails
+  }
 }
 
 // Function to render wishlist
@@ -305,7 +325,7 @@ if (registerBtn && loginBtn && container) {
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".toggle-password").forEach(button => {
     button.style.cursor = "pointer";
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async (e) => {
       const targetId = button.getAttribute("data-target");
       const input = document.getElementById(targetId);
       if (!input) return;
@@ -432,6 +452,82 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // --- User Dropdown Menu ---
+  const userDropdown = document.getElementById('user-dropdown');
+  const userBtn = document.getElementById('user-btn');
+  const userMenu = document.getElementById('user-menu');
+  const loginSignupOption = document.getElementById('login-signup-option');
+  const profileOption = document.getElementById('profile-option');
+  const logoutOption = document.getElementById('logout-option');
+
+  // Only initialize if elements exist
+  if (userBtn && userDropdown && userMenu && loginSignupOption && profileOption && logoutOption) {
+    // Import Firebase auth functions
+    import("https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js").then(({ onAuthStateChanged, signOut: firebaseSignOut }) => {
+      // Check authentication state and update menu
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          // User is logged in
+          loginSignupOption.style.display = 'none';
+          profileOption.style.display = 'flex';
+          logoutOption.style.display = 'flex';
+        } else {
+          // User is not logged in
+          loginSignupOption.style.display = 'flex';
+          profileOption.style.display = 'none';
+          logoutOption.style.display = 'none';
+        }
+      });
+
+      // Toggle dropdown on button click
+      userBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userMenu.classList.toggle('show');
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!userDropdown.contains(e.target)) {
+          userMenu.classList.remove('show');
+        }
+      });
+
+      // Handle logout
+      logoutOption.addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+          await firebaseSignOut(auth);
+          // Clear local cart and wishlist on logout
+          localStorage.removeItem('cart');
+          localStorage.removeItem('wishlist');
+          sessionStorage.removeItem('userUID');
+          sessionStorage.removeItem('userEmail');
+          // Close menu and redirect
+          userMenu.classList.remove('show');
+          window.location.href = "index.html";
+        } catch (error) {
+          console.error('Error signing out:', error);
+          alert('Error signing out. Please try again.');
+        }
+      });
+
+      // Handle profile link
+      profileOption.addEventListener('click', (e) => {
+        e.preventDefault();
+        userMenu.classList.remove('show');
+        // Navigate to profile page
+        window.location.href = "profile.html";
+      });
+
+      // Handle login/signup link
+      loginSignupOption.addEventListener('click', (e) => {
+        e.preventDefault();
+        userMenu.classList.remove('show');
+        window.location.href = "login_signup.html";
+      });
+    });
+  }
 });
 
 // --- Google Sign-In ---
@@ -537,7 +633,6 @@ document.addEventListener("DOMContentLoaded", () => {
     signinEmail.addEventListener("input", () => {
       checkForAdminWord(signinEmail);
       validateEmail(signinEmail);
-      checkEmailExists(signinEmail);
     });
   }
   if (signupPassword) signupPassword.addEventListener("input", () => validatePassword(signupPassword));
@@ -698,6 +793,9 @@ if (signinForm) {
 
 // --- Catalogue & Products ---
 document.addEventListener("DOMContentLoaded", () => {
+  // Load cart for authenticated users first
+  loadCartOnPageLoad();
+
   setupNavigation();
   setupCatalogueFilters();
   setupCartFunctionality();
@@ -805,9 +903,9 @@ function setupCatalogueFilters() {
   searchFilter.addEventListener("input", filterProducts);
 }
 
-function setupCartFunctionality() {
+async function setupCartFunctionality() {
   document.querySelectorAll(".add-to-cart").forEach(button => {
-    button.addEventListener("click", (e) => {
+    button.addEventListener("click", async (e) => {
       e.stopPropagation();
       e.preventDefault();
       const card = button.closest(".product-card");
@@ -830,19 +928,46 @@ function setupCartFunctionality() {
       const img = card.querySelector('img') ? card.querySelector('img').getAttribute('src') : '';
       const id = card.id || name.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
 
-      // Use global Cart helper if present, store price in cents
+      // Create cart item
       const item = { id, name, price: Math.round((priceFloat||0)*100), qty: 1, img };
-      if(window.Cart && typeof window.Cart.addToCart === 'function'){
-        window.Cart.addToCart(item);
-      } else {
-        // fallback: write directly to localStorage
-        try{
+
+      try {
+        // Try to save to Firestore if user is authenticated
+        const user = auth.currentUser;
+        if (user) {
+          const userData = await getCurrentUserData();
+          const currentCart = userData.cart || [];
+          const existingItem = currentCart.find(cartItem => cartItem.id === id);
+
+          if (existingItem) {
+            existingItem.qty += 1;
+          } else {
+            currentCart.push(item);
+          }
+
+          await saveCart(currentCart);
+          // Update localStorage for immediate UI updates
+          localStorage.setItem('cart', JSON.stringify(currentCart));
+        } else {
+          // Fallback to localStorage for non-authenticated users
           const existing = JSON.parse(localStorage.getItem('cart')) || [];
-          const found = existing.find(c => (c.id||c.name) === id);
+          const found = existing.find(c => c.id === id);
           if(found) found.qty = (found.qty||1) + 1; else existing.push(item);
           localStorage.setItem('cart', JSON.stringify(existing));
-          window.dispatchEvent(new CustomEvent('cartUpdated',{detail:{count: existing.reduce((s,i)=>s+(i.qty||1),0)}}));
-        }catch(e){}
+        }
+
+        // Dispatch cart updated event
+        const cartData = JSON.parse(localStorage.getItem('cart')) || [];
+        window.dispatchEvent(new CustomEvent('cartUpdated',{detail:{count: cartData.reduce((s,i)=>s+(i.qty||1),0)}}));
+
+      } catch (error) {
+        console.error('Error adding to cart:', error);
+        // Fallback to localStorage
+        const existing = JSON.parse(localStorage.getItem('cart')) || [];
+        const found = existing.find(c => c.id === id);
+        if(found) found.qty = (found.qty||1) + 1; else existing.push(item);
+        localStorage.setItem('cart', JSON.stringify(existing));
+        window.dispatchEvent(new CustomEvent('cartUpdated',{detail:{count: existing.reduce((s,i)=>s+(i.qty||1),0)}}));
       }
 
       // Track add to cart interaction

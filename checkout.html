@@ -242,8 +242,12 @@
         </div>
     </div>
 
-    <script src="js/cart.js"></script>
-    <script>
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="db-utils.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module">
+        import { auth } from './firebase.js';
+        import { createOrder, updateUserProfile, reduceProductStock } from './db-utils.js';
         // Grab elements
         const productListEl = document.getElementById('product-list');
         const subtotalEl = document.getElementById('subtotal');
@@ -378,17 +382,79 @@
             return true;
         }
 
-        // Simulate payment processing
+        // Process order with Firestore integration
         document.getElementById('checkout').addEventListener('submit', async function(e){
             e.preventDefault();
             if(!validateForm()) return;
-            payBtn.disabled = true; const prevText = payBtn.textContent; payBtn.textContent = 'Processing...';
-            const method = document.querySelector('input[name="method"]:checked').value;
-            await new Promise(res => setTimeout(res, 2200));
-            const orderId = Math.random().toString(36).slice(2,10).toUpperCase();
-            try{ localStorage.removeItem('cart'); }catch(e){}
-            showOverlay(orderId);
-            payBtn.disabled = false; payBtn.textContent = prevText;
+
+            // Check authentication
+            if (!auth.currentUser) {
+                alert('Please login to place an order.');
+                window.location.href = 'login_signup.html';
+                return;
+            }
+
+            payBtn.disabled = true;
+            const prevText = payBtn.textContent;
+            payBtn.textContent = 'Processing...';
+
+            try {
+                // Collect form data
+                const formData = {
+                    fullname: document.getElementById('fullname').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    phone: document.getElementById('phone').value.trim(),
+                    address: document.getElementById('address').value.trim(),
+                    city: document.getElementById('city').value.trim(),
+                    postal: document.getElementById('postal').value.trim(),
+                    paymentMethod: document.querySelector('input[name="method"]:checked').value
+                };
+
+                // Calculate totals
+                const subtotal = cart.reduce((sum, item) => sum + (item.price / 100) * (item.qty || 1), 0);
+                const shipping = 2.99;
+                const total = subtotal + shipping;
+
+                // Create order data
+                const orderData = {
+                    items: cart.map(item => ({
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        qty: item.qty || 1,
+                        image: item.img || item.image
+                    })),
+                    shipping: formData,
+                    paymentMethod: formData.paymentMethod,
+                    subtotal: Math.round(subtotal * 100), // Store in cents
+                    shippingCost: Math.round(shipping * 100),
+                    total: Math.round(total * 100),
+                    status: 'Pending',
+                    createdAt: new Date()
+                };
+
+                // Create order in Firestore
+                const orderId = await createOrder(orderData);
+
+                // Reduce product stock
+                for (const item of cart) {
+                    await reduceProductStock(item.id, item.qty || 1);
+                }
+
+                // Clear cart
+                await updateUserProfile({ cart: [] });
+
+                // Show success overlay
+                showOverlay(orderId);
+                payBtn.disabled = false;
+                payBtn.textContent = prevText;
+
+            } catch (error) {
+                console.error('Order processing error:', error);
+                alert('Failed to process order. Please try again.');
+                payBtn.disabled = false;
+                payBtn.textContent = prevText;
+            }
         });
 
         doneBtn.addEventListener('click', ()=>{ hideOverlay(); window.location.href = 'index.html'; });

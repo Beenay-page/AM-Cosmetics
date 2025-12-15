@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Al-Abid Cosmetics</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <!-- Advertisement Banner -->
+    <div class="ad-banner">
+        <div class="ad-content">
+            <span class="ad-text">🎉 LIMITED TIME OFFER: Get 30% OFF on all perfumes and skincare products! Use code: MYSTIC30</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="images/logo.svg" alt="AM Cosmetic Logo" class="logo">
+                <h1>Al-Abid Cosmetics</h1>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="header-search">
+                <input type="text" id="header-search-input" placeholder="Search products..." aria-label="Search">
+                <i class="fas fa-search search-icon-inside"></i>
+            </div>
+
+            <!-- Icons on right -->
+            <div class="icons">
+                <!-- Hamburger menu -->
+                <div id="menu-btn" title="menu" class="fas fa-bars"></div>
+                <!-- Heart icon -->
+                <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
+                <!-- Shopping cart -->
+                <a href="cart.html" title="cart" class="fas fa-shopping-cart"></a>
+                <!-- User icon -->
+                <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+            </div>
+        </div>
+
+        <!-- Vertical Sidebar -->
+        <nav class="hamburger-menu">
+            <div class="sidebar-header">
+                <!-- Background image placeholder -->
+                <div class="sidebar-bg"></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#best-sellers">Best-Sellers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#blogs">Blog</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+            <div id="close-hamburger-menu" class="fas fa-times"></div>
+        </nav>
+
+        <!-- Overlay for navbar -->
+        <div class="navbar-overlay"></div>
+    </header>
+
+    <main>
+        <!-- Orders Header -->
+        <section class="orders-header-section">
+            <div class="container">
+                <div class="orders-header">
+                    <h1><i class="fas fa-shopping-bag"></i> My Orders</h1>
+                    <div class="orders-stats">
+                        <span id="total-orders">0 orders</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Content -->
+        <section class="orders-content">
+            <div class="container">
+                <!-- Filter Tabs -->
+                <div class="orders-filter">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-status="all">All Orders</button>
+                        <button class="filter-tab" data-status="pending">Pending</button>
+                        <button class="filter-tab" data-status="processing">Processing</button>
+                        <button class="filter-tab" data-status="shipped">Shipped</button>
+                        <button class="filter-tab" data-status="delivered">Delivered</button>
+                        <button class="filter-tab" data-status="cancelled">Cancelled</button>
+                    </div>
+                </div>
+
+                <!-- Orders List -->
+                <div class="orders-list" id="orders-list">
+                    <!-- Orders will be loaded here -->
+                    <div class="empty-orders">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>No orders yet</h3>
+                        <p>Your order history will appear here</p>
+                        <a href="products.html" class="btn">Start Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Al-Abid Cosmetics</h3>
+                    <p>Premium beauty products for your daily needs</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Catalogue</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Email: abidail1079@gmail.com</p>
+                    <p>Phone: +92 107935547</p>
+                    <div class="footer-social-icons">
+                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">Success message</span>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" id="close-order-modal">&times;</span>
+            <h3>Order Details</h3>
+            <div id="order-details-content">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Navigation Buttons -->
+    <div class="scroll-nav">
+        <button id="back-to-top" class="scroll-btn" title="Back to Top" aria-label="Back to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button id="go-to-bottom" class="scroll-btn" title="Go to Bottom" aria-label="Go to Bottom">
+            <i class="fas fa-arrow-down"></i>
+        </button>
+    </div>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="db-utils.js"></script>
+    <script type="module" src="js/orders.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

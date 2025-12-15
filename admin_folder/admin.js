@@ -121,6 +121,21 @@ function getNewUsers() {
 }
 
 // --------------------------------------
+// 👥 User Management CRUD Operations
+// --------------------------------------
+function getAllUsers() {
+  return db.collection("users").orderBy("createdAt", "desc").get();
+}
+
+function updateUser(userId, updatedData) {
+  return db.collection("users").doc(userId).update(updatedData);
+}
+
+function deleteUser(userId) {
+  return db.collection("users").doc(userId).delete();
+}
+
+// --------------------------------------
 // 🧾 Display Functions (Products + Orders)
 // --------------------------------------
 function displayAdminProducts(products) {

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Al-Abid Cosmetics</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <!-- Advertisement Banner -->
+    <div class="ad-banner">
+        <div class="ad-content">
+            <span class="ad-text">🎉 LIMITED TIME OFFER: Get 30% OFF on all perfumes and skincare products! Use code: MYSTIC30</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="images/logo.svg" alt="AM Cosmetic Logo" class="logo">
+                <h1>Al-Abid Cosmetics</h1>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="header-search">
+                <input type="text" id="header-search-input" placeholder="Search products..." aria-label="Search">
+                <i class="fas fa-search search-icon-inside"></i>
+            </div>
+
+            <!-- Icons on right -->
+            <div class="icons">
+                <!-- Hamburger menu -->
+                <div id="menu-btn" title="menu" class="fas fa-bars"></div>
+                <!-- Heart icon -->
+                <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
+                <!-- Shopping cart -->
+                <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
+                <!-- User icon dropdown -->
+                <div id="user-dropdown" class="user-dropdown">
+                    <div id="user-btn" class="user-btn" title="User Menu">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div id="user-menu" class="user-menu">
+                        <a href="login_signup.html" id="login-signup-option" class="dropdown-item">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </a>
+                        <a href="profile.html" id="profile-option" class="dropdown-item" style="display: none;">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#" id="logout-option" class="dropdown-item" style="display: none;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vertical Sidebar -->
+        <nav class="hamburger-menu">
+            <div class="sidebar-header">
+                <!-- Background image placeholder -->
+                <div class="sidebar-bg"></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#best-sellers">Best-Sellers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#blogs">Blog</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+            <div id="close-hamburger-menu" class="fas fa-times"></div>
+        </nav>
+
+        <!-- Overlay for navbar -->
+        <div class="navbar-overlay"></div>
+    </header>
+
+    <main>
+        <!-- Profile Header -->
+        <section class="profile-header-section">
+            <div class="container">
+                <div class="profile-header">
+                    <div class="profile-avatar-container">
+                        <div class="avatar-circle" id="profile-avatar">
+                            <img id="avatar-image" class="avatar-img" alt="Profile">
+                            <span id="avatar-letter">U</span>
+                        </div>
+                        <button id="upload-avatar-btn" class="btn-upload-avatar" title="Upload profile picture">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="profile-info">
+                        <h1 id="profile-name">User Name</h1>
+                        <p id="profile-email">user@example.com</p>
+                        <span class="role-badge" id="profile-role">Customer</span>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="total-orders">0</span>
+                            <span class="stat-label">Total Orders</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="total-spent">Rs. 0</span>
+                            <span class="stat-label">Total Spent</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="member-since">2024</span>
+                            <span class="stat-label">Member Since</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Content -->
+        <section class="profile-content">
+            <div class="container">
+                <div class="profile-cards">
+
+                    <!-- Personal Information Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-user"></i> Personal Information</h3>
+                            <button id="edit-btn" class="btn-secondary">Edit</button>
+                        </div>
+                        <div class="card-content">
+                            <form id="profile-form" class="profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="first-name">First Name *</label>
+                                        <input type="text" id="first-name" name="firstName" readonly required>
+                                        <span class="error-message" id="firstName-error"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="last-name">Last Name *</label>
+                                        <input type="text" id="last-name" name="lastName" readonly required>
+                                        <span class="error-message" id="lastName-error"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address (Cannot be changed)</label>
+                                    <input type="email" id="email" name="email" readonly>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" name="phone" readonly placeholder="+92 1234567890">
+                                        <span class="error-message" id="phone-error"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="city">City</label>
+                                        <input type="text" id="city" name="city" readonly placeholder="Karachi">
+                                        <span class="error-message" id="city-error"></span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="address">Address</label>
+                                    <textarea id="address" name="address" readonly placeholder="Your full address" rows="3"></textarea>
+                                    <span class="error-message" id="address-error"></span>
+                                </div>
+                                <div class="form-actions" id="form-actions" style="display: none;">
+                                    <button type="button" id="save-btn" class="btn">Save Changes</button>
+                                    <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Order History Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shopping-bag"></i> Order History</h3>
+                            <a href="orders.html" class="btn-secondary">View All Orders</a>
+                        </div>
+                        <div class="card-content">
+                            <div id="recent-orders" class="order-list">
+                                <!-- Recent orders will be loaded here -->
+                                <div class="empty-state">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <p>No orders yet</p>
+                                    <a href="products.html" class="btn">Start Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="security-options">
+                                <button id="change-password-btn" class="btn-secondary">
+                                    <i class="fas fa-key"></i> Change Password
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Management Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cog"></i> Account Management</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="account-actions">
+                                <button id="logout-btn" class="btn-secondary">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </button>
+                                <button id="delete-account-btn" class="btn-danger">
+                                    <i class="fas fa-trash"></i> Delete Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Al-Abid Cosmetics</h3>
+                    <p>Premium beauty products for your daily needs</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Catalogue</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>Email: abidail1079@gmail.com</p>
+                    <p>Phone: +92 107935547</p>
+                    <div class="footer-social-icons">
+                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">Success message</span>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-password-modal">&times;</span>
+            <h3>Change Password</h3>
+            <form id="password-form">
+                <div class="form-group">
+                    <label for="current-password">Current Password</label>
+                    <input type="password" id="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <button type="submit" class="btn">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-delete-modal">&times;</span>
+            <h3>Delete Account</h3>
+            <p>Are you sure you want to delete your account? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="confirm-delete" class="btn-danger">Delete Account</button>
+                <button id="cancel-delete" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Navigation Buttons -->
+    <div class="scroll-nav">
+        <button id="back-to-top" class="scroll-btn" title="Back to Top" aria-label="Back to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button id="go-to-bottom" class="scroll-btn" title="Go to Bottom" aria-label="Go to Bottom">
+            <i class="fas fa-arrow-down"></i>
+        </button>
+    </div>
+
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="db-utils.js"></script>
+    <script type="module" src="js/profile.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

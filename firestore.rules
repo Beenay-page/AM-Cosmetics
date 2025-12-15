@@ -1,0 +1,47 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ✅ Public Read, Admin Write – PRODUCTS
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth.token.admin == true;
+    }
+
+    // ✅ Only admin can CRUD categories
+    match /categories/{catId} {
+      allow read: if true;
+      allow write: if request.auth.token.admin == true;
+    }
+
+    // ✅ USERS — each user can read/write their own profile
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // ✅ CART — only owner can read/write
+    match /carts/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // ✅ ORDERS — owner OR admin can access
+   match /orders/{orderId} {
+  allow create: if request.auth != null;
+
+  allow read, update, delete: if (
+    request.auth != null &&
+    (
+      resource.data.userId == request.auth.uid ||
+      request.auth.token.admin == true
+    )
+  );
+}
+
+    // ✅ REVIEWS — user must be logged in
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+    }
+  }
+}

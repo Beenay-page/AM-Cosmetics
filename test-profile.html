@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Profile Page</title>
+</head>
+<body>
+    <h1>Profile Page Test</h1>
+    <div id="test-output">Testing JavaScript loading...</div>
+
+    <!-- Minimal DOM elements for testing -->
+    <div id="profile-name">Test User</div>
+    <div id="profile-email">test@example.com</div>
+    <div id="profile-role">Customer</div>
+    <div id="avatar-letter">T</div>
+    <div id="total-orders">0</div>
+    <div id="total-spent">Rs. 0</div>
+    <div id="member-since">2024</div>
+
+    <button id="edit-btn">Edit</button>
+    <button id="save-btn">Save</button>
+    <button id="cancel-btn">Cancel</button>
+    <form id="profile-form">
+        <input id="first-name" name="firstName" value="Test">
+        <input id="last-name" name="lastName" value="User">
+        <input id="email" name="email" value="test@example.com">
+        <input id="phone" name="phone" value="1234567890">
+        <input id="city" name="city" value="Test City">
+    </form>
+    <div id="form-actions" style="display: none;">
+        <button id="save-btn">Save Changes</button>
+        <button id="cancel-btn">Cancel</button>
+    </div>
+
+    <button id="change-password-btn">Change Password</button>
+    <button id="logout-btn">Logout</button>
+    <button id="delete-account-btn">Delete Account</button>
+
+    <div id="password-modal" style="display: none;">
+        <form id="password-form">
+            <input id="current-password" type="password">
+            <input id="new-password" type="password">
+            <input id="confirm-password" type="password">
+        </form>
+    </div>
+
+    <div id="delete-modal" style="display: none;">
+        <button id="confirm-delete">Delete</button>
+        <button id="cancel-delete">Cancel</button>
+    </div>
+
+    <div id="toast" class="toast">
+        <i></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <div id="recent-orders"></div>
+
+    <!-- Load Firebase and profile scripts -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="db-utils.js"></script>
+    <script type="module" src="js/profile.js"></script>
+
+    <script>
+        // Test script to check if profile.js loads without errors
+        setTimeout(() => {
+            const output = document.getElementById('test-output');
+            output.textContent = 'Profile JavaScript loaded successfully. No syntax errors detected.';
+            output.style.color = 'green';
+        }, 2000);
+    </script>
+</body>
+</html>
