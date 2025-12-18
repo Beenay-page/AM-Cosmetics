@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,9 +11,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
 </head>
+
 <body>
     <!-- Header -->
-     <header>
+    <header>
         <div class="nav-container">
             <!-- Logo -->
             <div class="logo-section">
@@ -33,35 +35,38 @@
                 <!-- Heart icon -->
                 <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
                 <!-- Shopping cart -->
-                <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
-                <!-- User icon -->
-                <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+                <a href="cart.html" title="checkout" class="fas fa-shopping-cart"></a>
+                <!-- User login link and avatar -->
+                <a href="login_signup.html" id="user-login-link" class="user-login-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="profile.html" id="user-avatar" class="user-avatar" style="display: none;"></a>
             </div>
-    </div>
-
-    <!-- Vertical Sidebar -->
-    <nav class="hamburger-menu">
-        <div class="sidebar-header">
-            <!-- Background image placeholder -->
-            <div class="sidebar-bg"></div>
         </div>
-        <ul class="sidebar-menu">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="index.html#best-sellers">Best-seller</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="index.html#blogs">Blog</a></li>
-        </ul>
-        <div id="close-hamburger-menu" class="fas fa-times"></div>
-    </nav>
 
-    <!-- Overlay for navbar -->
-    <div class="navbar-overlay"></div>
-</header>
+        <!-- Vertical Sidebar -->
+        <nav class="hamburger-menu">
+            <div class="sidebar-header">
+                <!-- Background image placeholder -->
+                <div class="sidebar-bg"></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#best-sellers">Best-seller</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html#blogs">Blog</a></li>
+            </ul>
+            <div id="close-hamburger-menu" class="fas fa-times"></div>
+        </nav>
 
-<main>
+        <!-- Overlay for navbar -->
+        <div class="navbar-overlay"></div>
+    </header>
 
-    <!--
+    <main>
+
+        <!--
     <header>
         <div class="nav-container">
             <div class="logo-section">
@@ -79,156 +84,161 @@
     </header>
 
     -->
-    
-    <!-- Contact Section -->
-    <section class="contact">
-        <div class="container">
-            <h1 class="section-title">Contact Us</h1>
-            
-            <div class="contact-container">
-                <div class="contact-form">
-                    <h3>Send us a Message</h3>
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Full Name *</label>
-                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+        <!-- Contact Section -->
+        <section class="contact">
+            <div class="container">
+                <h1 class="section-title">Contact Us</h1>
+
+                <div class="contact-container">
+                    <div class="contact-form">
+                        <h3>Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email address"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <input type="text" id="subject" name="subject" placeholder="Enter the subject" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" placeholder="Enter your message" maxlength="256"
+                                    required></textarea>
+                                <small id="charCount">0 / 256 characters</small>
+                            </div>
+
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+
+                        <div class="info-item" id="address-item">
+                            <a href="#map-section" id="address-link">
+                                <i class="fas fa-map-marker-alt" id="address-icon"></i>
+                            </a>
+                            <div>
+                                <h4>Address</h4>
+                                <p>Punjab,District Chiniot,City Lalian,Masjid Shaheeda wali</p>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+92 107935547</p>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>abidail1079@gmail.com</p>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="subject">Subject *</label>
-                            <input type="text" id="subject" name="subject" placeholder="Enter the subject" required>
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                                <p>Saturday: 10:00 AM - 4:00 PM</p>
+                                <p>Sunday: Closed</p>
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="message">Message *</label>
-                            <textarea id="message" name="message" placeholder="Enter your message" maxlength="256" required></textarea>
-                            <small id="charCount">0 / 256 characters</small>
-                        </div>
-                        
-                        <button type="submit" class="submit-btn">Send Message</button>
-                    </form>
-                </div>
-                
-                <div class="contact-info">
-                    <h3>Get in Touch</h3>
-                    
-                    <div class="info-item" id="address-item">
-                        <a href="#map-section" id="address-link">
-                            <i class="fas fa-map-marker-alt" id="address-icon"></i>
-                        </a>
-                        <div>
-                            <h4>Address</h4>
-                            <p>Punjab,District Chiniot,City Lalian,Masjid Shaheeda wali</p>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <i class="fas fa-phone"></i>
-                        <div>
-                            <h4>Phone</h4>
-                            <p>+92 107935547</p>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <p>abidail1079@gmail.com</p>
-                        </div>
-                    </div>
-                    
-                    <div class="info-item">
-                        <i class="fas fa-clock"></i>
-                        <div>
-                            <h4>Business Hours</h4>
-                            <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
-                            <p>Saturday: 10:00 AM - 4:00 PM</p>
-                            <p>Sunday: Closed</p>
-                        </div>
-                    </div>
-                    
-                    <div class="social-media">
-                        <h4>Follow Us</h4>
-                        <div class="social-links">
-                            <a href="#"><i class="fab fa-facebook"></i></a>
-                            <a href="#"><i class="fab fa-instagram"></i></a>
-                            <a href="#"><i class="fab fa-twitter"></i></a>
-                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        <div class="social-media">
+                            <h4>Follow Us</h4>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-youtube"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="map-section" id="map-section">
-                <h3>Find Us</h3>
-                <div class="map-container">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10000!2d72.8!3d31.8167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3922b6b6b6b6b6b7%3A0x1234567890abcdef!2zMzHCsDQ5JzAwLjAiTiA3MsKwNDgnMDAuMCJF!5e0!3m2!1sen!2sus!4v1645564756836!5m2!1sen!2sus"
-                        width="100%"
-                        height="400"
-                        style="border:0;"
-                        allowfullscreen=""
-                        loading="lazy">
-                    </iframe>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Al-Abid Cosmetics</h3>
-                    <p>Premium beauty products for your daily needs</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="products.html">Catalogue</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact Info</h3>
-                    <p>Email: abidail1079@gmail.com</p>
-                    <p>Phone: +92 107935547</p>
-                    <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
-                            <i class="fab fa-facebook"></i>
-                        </a>
-                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
-                            <i class="fab fa-youtube"></i>
-                        </a>
+                <div class="map-section" id="map-section">
+                    <h3>Find Us</h3>
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10000!2d72.8!3d31.8167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3922b6b6b6b6b6b7%3A0x1234567890abcdef!2zMzHCsDQ5JzAwLjAiTiA3MsKwNDgnMDAuMCJF!5e0!3m2!1sen!2sus!4v1645564756836!5m2!1sen!2sus"
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+        </section>
 
-    <script type="module" src="script.js"></script>
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Al-Abid Cosmetics</h3>
+                        <p>Premium beauty products for your daily needs</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="products.html">Catalogue</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Info</h3>
+                        <p>Email: abidail1079@gmail.com</p>
+                        <p>Phone: +92 107935547</p>
+                        <div class="footer-social-icons">
+                            <a href="https://www.instagram.com/alabidcosmetics" target="_blank"
+                                rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Facebook" aria-label="Follow us on Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Twitter" aria-label="Follow us on Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="YouTube" aria-label="Subscribe to our YouTube channel">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+
 </body>
+<script type="module" src="cookie-consent.js"></script>
+<script type="module" src="script.js"></script>
+
 </html>

@@ -1,10 +1,11 @@
 // Al-Abid Cosmetics Website JavaScript
 
 import { auth } from './firebase.js';
-import { saveCart, loadCart, getCurrentUserData, onUserDataChange } from './db-utils.js';
+import { saveCart, loadCart, getCurrentUserData, onUserDataChange, getProducts } from './db-utils.js';
+import { initCookieConsentBanner } from './cookie-consent.js';
 window.firebaseAuth = auth;
 
-// Product data for dynamic best-sellers
+// Product data for dynamic best-sellers (fallback if Firestore not available)
 const allProducts = [
   // Featured Products
   { id: 'royal-perfume-collection', name: 'Royal Perfume Collection', price: 45.99, category: 'perfume', image: 'images/pe3.jpeg' },
@@ -246,15 +247,50 @@ function getPopularityScore(productId) {
 }
 
 // Function to update best-sellers section
-function updateBestSellers() {
+async function updateBestSellers() {
   const arrivalsGrid = document.getElementById('arrivals-grid');
   if (!arrivalsGrid) return;
 
-  // Get products from products.html page (simulate by using allProducts array)
-  // In a real scenario, this would fetch from products.html or a database
-  const productsFromPage = allProducts.filter(product =>
-    ['perfume', 'oil', 'nail', 'skincare', 'beauty products'].includes(product.category)
-  );
+  let productsFromPage = [];
+
+  // Try to load products from Firestore first
+  try {
+    const products = await getProducts();
+    console.log('Loaded products from Firestore:', products);
+    if (products && products.length) {
+      // Show ALL products, no category filtering
+      productsFromPage = products.map(p => {
+        // Handle price - could be in cents or dollars
+        let price = typeof p.price === 'number' ? p.price : parseFloat(p.price) || 0;
+        // If price seems too large (likely in cents), convert to dollars
+        if (price > 1000) {
+          price = price / 100;
+        }
+        
+        // Normalize category
+        const category = (p.category || 'beauty products').toLowerCase().trim();
+        
+        return {
+          id: p.slug || p.id, // prefer slug (seeded from index), fallback to doc id
+          name: p.name,
+          price: price,
+          category: category,
+          image: p.imageUrl || p.image || 'images/placeholder.png',
+        };
+      });
+      
+      console.log('All products loaded (no filtering):', productsFromPage.length);
+    }
+  } catch (e) {
+    console.error('Error loading best-seller products from Firestore:', e);
+  }
+
+  // Fallback to local static data if Firestore fails or has no products
+  if (!productsFromPage.length) {
+    console.log('Using fallback local products');
+    // Show all local products too, no filtering
+    productsFromPage = allProducts;
+  }
 
   // Sort products by popularity score descending (views + adds*10)
   const sortedProducts = productsFromPage.sort((a, b) => getPopularityScore(b.id) - getPopularityScore(a.id));
@@ -272,7 +308,7 @@ function updateBestSellers() {
     card.setAttribute('data-category', product.category);
     card.setAttribute('data-price', product.price);
     card.innerHTML = `
-      <img src="${product.image}" alt="${product.name}">
+      <img src="${product.image}" alt="${product.name}" onerror="this.src='images/placeholder.png'">
       <div class="product-info">
         <p class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1).replace('-', ' ')}</p>
         <h3>${product.name}</h3>
@@ -453,79 +489,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- User Dropdown Menu ---
-  const userDropdown = document.getElementById('user-dropdown');
-  const userBtn = document.getElementById('user-btn');
-  const userMenu = document.getElementById('user-menu');
-  const loginSignupOption = document.getElementById('login-signup-option');
-  const profileOption = document.getElementById('profile-option');
-  const logoutOption = document.getElementById('logout-option');
+  // --- User Authentication Links ---
+  const userLoginLink = document.getElementById('user-login-link');
+  const userAvatar = document.getElementById('user-avatar');
 
   // Only initialize if elements exist
-  if (userBtn && userDropdown && userMenu && loginSignupOption && profileOption && logoutOption) {
+  if (userLoginLink && userAvatar) {
     // Import Firebase auth functions
     import("https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js").then(({ onAuthStateChanged, signOut: firebaseSignOut }) => {
-      // Check authentication state and update menu
+      // Check authentication state and update UI
       onAuthStateChanged(auth, (user) => {
         if (user) {
-          // User is logged in
-          loginSignupOption.style.display = 'none';
-          profileOption.style.display = 'flex';
-          logoutOption.style.display = 'flex';
+          // User is logged in - show avatar, hide login link
+          userLoginLink.style.display = 'none';
+          userAvatar.style.display = 'inline-block';
+
+          // Set avatar content (initials or image if available)
+          const displayName = user.displayName || user.email;
+          const initials = displayName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+          userAvatar.textContent = initials;
+          userAvatar.title = displayName;
+
+          // Add click handler for avatar (could show profile menu or go to profile)
+          userAvatar.onclick = () => {
+            window.location.href = "profile.html";
+          };
+
         } else {
-          // User is not logged in
-          loginSignupOption.style.display = 'flex';
-          profileOption.style.display = 'none';
-          logoutOption.style.display = 'none';
+          // User is not logged in - show login link, hide avatar
+          userLoginLink.style.display = 'inline-block';
+          userAvatar.style.display = 'none';
         }
       });
 
-      // Toggle dropdown on button click
-      userBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        userMenu.classList.toggle('show');
-      });
-
-      // Close dropdown when clicking outside
-      document.addEventListener('click', (e) => {
-        if (!userDropdown.contains(e.target)) {
-          userMenu.classList.remove('show');
-        }
-      });
-
-      // Handle logout
-      logoutOption.addEventListener('click', async (e) => {
-        e.preventDefault();
-        try {
-          await firebaseSignOut(auth);
-          // Clear local cart and wishlist on logout
-          localStorage.removeItem('cart');
-          localStorage.removeItem('wishlist');
-          sessionStorage.removeItem('userUID');
-          sessionStorage.removeItem('userEmail');
-          // Close menu and redirect
-          userMenu.classList.remove('show');
-          window.location.href = "index.html";
-        } catch (error) {
-          console.error('Error signing out:', error);
-          alert('Error signing out. Please try again.');
-        }
-      });
-
-      // Handle profile link
-      profileOption.addEventListener('click', (e) => {
-        e.preventDefault();
-        userMenu.classList.remove('show');
-        // Navigate to profile page
-        window.location.href = "profile.html";
-      });
-
-      // Handle login/signup link
-      loginSignupOption.addEventListener('click', (e) => {
-        e.preventDefault();
-        userMenu.classList.remove('show');
-        window.location.href = "login_signup.html";
-      });
+      // Handle logout (if there's a logout button elsewhere, but for now just handle avatar click)
+      // Note: Logout functionality might need to be added to profile page or a dropdown menu
     });
   }
 });
@@ -564,51 +562,233 @@ const signupForm = document.getElementById("signupForm");
 if (signupForm) {
   signupForm.addEventListener("submit", async e => {
     e.preventDefault();
+
     const signupError = document.getElementById("signupError");
+    const nameInput = document.getElementById("signupName");
+    const emailInput = document.getElementById("signupEmail") || document.querySelector("#signupForm input[type='email']");
+    const phoneInput = document.getElementById("signupPhone");
+    const usernameInput = document.getElementById("signupAddress"); // treat address field as username
+    const passwordInput = document.getElementById("signupPassword");
+    const confirmInput = document.getElementById("confirmPassword");
+    const notRobotCheckbox = document.getElementById("notRobot");
+
+    const nameError = document.getElementById("signupNameError");
+    const emailError = document.getElementById("signupEmailError");
+    const notRobotError = document.getElementById("notRobotError");
+
+    // Reset errors
     signupError.textContent = "";
+    signupError.style.color = "red";
+    if (nameError) nameError.textContent = "";
+    if (emailError) emailError.textContent = "";
+    if (notRobotError) notRobotError.textContent = "";
 
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.querySelector("#signupForm input[type='email']").value.trim();
-    const phone = document.getElementById("signupPhone").value.trim();
-    const address = document.getElementById("signupAddress").value.trim();
-    const password = document.getElementById("signupPassword").value.trim();
-    const confirmPass = document.getElementById("confirmPassword").value.trim();
+    const name = nameInput ? nameInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim() : "";
+    const phone = phoneInput ? phoneInput.value.trim() : "";
+    const username = usernameInput ? usernameInput.value.trim() : "";
+    const password = passwordInput ? passwordInput.value.trim() : "";
+    const confirmPass = confirmInput ? confirmInput.value.trim() : "";
 
-    if (!name || !email || !phone || !address || !password || !confirmPass) {
-      signupError.textContent = "All fields are required.";
-      return;
+    let hasError = false;
+
+    // Name validation
+    if (!name) {
+      if (nameError) nameError.textContent = "Name is required.";
+      hasError = true;
+    } else if (name.length < 2) {
+      if (nameError) nameError.textContent = "Name must be at least 2 characters.";
+      hasError = true;
+    } else if (!/^[a-zA-Z\s]+$/.test(name)) {
+      if (nameError) nameError.textContent = "Name can only contain letters and spaces.";
+      hasError = true;
+    } else if (name.toLowerCase().includes("admin")) {
+      if (nameError) nameError.textContent = "You cannot use the word 'admin' in name.";
+      hasError = true;
     }
-    if (password !== confirmPass) {
-      signupError.textContent = "Passwords do not match.";
-      return;
+
+    // Email validation (Gmail only, no "admin", and must not already exist)
+    if (!email) {
+      if (emailError) emailError.textContent = "Email is required.";
+      hasError = true;
+    } else {
+      if (emailInput) {
+        validateEmail(emailInput);
+      }
+      const isGmail = email.toLowerCase().endsWith("@gmail.com");
+      if (!isGmail) {
+        if (emailError) emailError.textContent = "Email must be a Gmail address (e.g., example@gmail.com).";
+        hasError = true;
+      } else if (email.toLowerCase().includes("admin")) {
+        if (emailError) emailError.textContent = "You cannot use the word 'admin' in email.";
+        hasError = true;
+      } else if (emailInput) {
+        // Check if email already exists
+        await checkEmailExists(emailInput);
+        if (emailError && emailError.textContent === "This email is already registered.") {
+          hasError = true;
+        }
+      }
     }
-    if (name.toLowerCase().includes("admin") || email.toLowerCase().includes("admin")) {
-      signupError.textContent = "You cannot use the word 'admin' in name or email.";
-      return;
+
+    // Phone validation (digits only, basic length check)
+    if (phoneInput) {
+      validatePhone(phoneInput);
     }
-    if (password.length < 6) {
-      signupError.textContent = "Password must be at least 6 characters.";
+    const cleanedPhone = phoneInput ? phoneInput.value.trim() : "";
+    if (!cleanedPhone) {
+      hasError = true;
+      const phoneError = document.getElementById("signupPhoneError");
+      if (phoneError) phoneError.textContent = "Phone number is required.";
+    } else if (cleanedPhone.length < 10 || cleanedPhone.length > 15) {
+      hasError = true;
+      const phoneError = document.getElementById("signupPhoneError");
+      if (phoneError) phoneError.textContent = "Phone number must be between 10 and 15 digits.";
+    }
+
+    // Username validation (uses address field, reserved from using 'admin')
+    if (usernameInput) {
+      validateUsername(usernameInput);
+      const usernameError = document.getElementById(usernameInput.id + "Error");
+      if (usernameError && usernameError.textContent) {
+        hasError = true;
+      }
+    } else if (!username) {
+      hasError = true;
+    }
+
+    // Password validation
+    if (!password) {
+      hasError = true;
+      const passwordError = document.getElementById("signupPasswordError");
+      if (passwordError) passwordError.textContent = "Password is required.";
+    } else if (password.length < 6) {
+      hasError = true;
+      const passwordError = document.getElementById("signupPasswordError");
+      if (passwordError) passwordError.textContent = "Password must be at least 6 characters.";
+    }
+
+    // Confirm password
+    if (!confirmPass) {
+      hasError = true;
+      const confirmError = document.getElementById("confirmPasswordError");
+      if (confirmError) confirmError.textContent = "Please confirm your password.";
+    } else if (password && password !== confirmPass) {
+      hasError = true;
+      const confirmError = document.getElementById("confirmPasswordError");
+      if (confirmError) confirmError.textContent = "Passwords do not match.";
+    }
+
+    // "I'm not a robot" checkbox
+    if (notRobotCheckbox && !notRobotCheckbox.checked) {
+      hasError = true;
+      if (notRobotError) notRobotError.textContent = "Please confirm you are not a robot.";
+    }
+
+    if (hasError) {
+      if (!signupError.textContent) {
+        signupError.textContent = "Please fix the errors above and try again.";
+      }
       return;
     }
 
     try {
-      const { createUserWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js");
+      const { createUserWithEmailAndPassword, getIdToken } = await import("https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js");
       const userCredential = await createUserWithEmailAndPassword(window.firebaseAuth, email, password);
+
+      // Establish Netlify session cookie for this new user
+      try {
+        const idToken = await getIdToken(userCredential.user);
+        const sessionResponse = await fetch('/.netlify/functions/session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ idToken }),
+        });
+        if (!sessionResponse.ok) {
+          console.error('Failed to establish session after signup');
+        }
+      } catch (sessionError) {
+        console.error('Error establishing session after signup:', sessionError);
+      }
+
       signupError.style.color = "green";
       signupError.textContent = "Account created successfully!";
       signupForm.reset();
       window.location.href = "index.html";
     } catch (error) {
-      signupError.textContent = error.code === "auth/email-already-in-use"
-        ? "This email is already registered."
-        : error.message;
+      signupError.style.color = "red";
+      if (error.code === "auth/email-already-in-use") {
+        signupError.textContent = "This email is already registered.";
+      } else if (error.code === "auth/invalid-email") {
+        signupError.textContent = "Please enter a valid email address.";
+      } else if (error.code === "auth/weak-password") {
+        signupError.textContent = "Password is too weak. Please use at least 6 characters.";
+      } else {
+        signupError.textContent = error.message || "Signup failed. Please try again.";
+      }
     }
   });
 }
 
-// Function to validate phone (only allow numbers)
+// Function to validate phone pattern (+92 3xx xxxxxxx) and digit count <=15
 function validatePhone(input) {
-  input.value = input.value.replace(/\D/g, '');
+  if (!input) return;
+  const phone = input.value.trim();
+  const errorId = input.id + 'Error';
+  let errorElement = document.getElementById(errorId);
+  if (!errorElement) {
+    errorElement = document.createElement('p');
+    errorElement.id = errorId;
+    errorElement.className = 'error-msg';
+    errorElement.style.color = 'red';
+    input.parentNode.insertBefore(errorElement, input.nextSibling);
+  }
+  const regex = /^\+92 3\d{2} \d{7}$/;
+  if (!phone) {
+    errorElement.textContent = 'Phone number is required.';
+  } else if (!regex.test(phone)) {
+    errorElement.textContent = 'Phone number must follow the pattern +92 3xx xxxxxxx.';
+  } else {
+    const digits = phone.replace(/\D/g, '');
+    if (digits.length > 15) {
+      errorElement.textContent = 'Phone number must not exceed 15 digits.';
+    } else {
+      errorElement.textContent = '';
+    }
+  }
+}
+
+// Helper: allow only letters and spaces (for name/city style text fields)
+function allowOnlyLettersAndSpaces(input) {
+  if (!input) return;
+  input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
+}
+
+// Function to validate username (using signupAddress field as username)
+function validateUsername(input) {
+  const username = input.value.trim();
+  const errorId = input.id + 'Error';
+  let errorElement = document.getElementById(errorId);
+  if (!errorElement) {
+    errorElement = document.createElement('p');
+    errorElement.id = errorId;
+    errorElement.className = 'error-msg';
+    errorElement.style.color = 'red';
+    input.parentNode.insertBefore(errorElement, input.nextSibling);
+  }
+
+  if (!username) {
+    errorElement.textContent = 'Username is required.';
+  } else if (username.length < 3 || username.length > 20) {
+    errorElement.textContent = 'Username must be between 3 and 20 characters.';
+  } else if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+    errorElement.textContent = 'Username can only contain letters, numbers, and underscores.';
+  } else if (username.toLowerCase().includes('admin')) {
+    // Reserve "admin" for admin accounts only
+    errorElement.textContent = "The word 'admin' is reserved for admin accounts.";
+  } else {
+    errorElement.textContent = '';
+  }
 }
 
 // Add event listeners for real-time validation
@@ -616,11 +796,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const signupName = document.getElementById("signupName");
   const signupEmail = document.getElementById("signupEmail");
   const signupPhone = document.getElementById("signupPhone");
+  const signupUsername = document.getElementById("signupAddress");
   const signinEmail = document.getElementById("signinEmail");
   const signupPassword = document.getElementById("signupPassword");
   const confirmPassword = document.getElementById("confirmPassword");
+  // Contact page fields
+  const contactName = document.getElementById("name");
+  // Checkout / profile style text fields
+  const checkoutFullname = document.getElementById("fullname");
+  const genericCity = document.getElementById("city");
 
-  if (signupName) signupName.addEventListener("input", () => checkForAdminWord(signupName));
+  if (signupName) signupName.addEventListener("input", () => {
+    allowOnlyLettersAndSpaces(signupName); // only text
+    checkForAdminWord(signupName);
+  });
   if (signupEmail) {
     signupEmail.addEventListener("input", () => {
       checkForAdminWord(signupEmail);
@@ -628,7 +817,22 @@ document.addEventListener("DOMContentLoaded", () => {
       checkEmailExists(signupEmail);
     });
   }
-  if (signupPhone) signupPhone.addEventListener("input", () => validatePhone(signupPhone));
+  // Phone fields (signup + any other <input type="tel"> on page): numbers only
+  const telInputs = document.querySelectorAll('input[type="tel"]');
+  telInputs.forEach(input => {
+    input.addEventListener("input", () => validatePhone(input));
+  });
+
+  // Treat signupAddress as username field
+  if (signupUsername) signupUsername.addEventListener("input", () => validateUsername(signupUsername));
+
+  // Contact form full name: text only
+  if (contactName) contactName.addEventListener("input", () => allowOnlyLettersAndSpaces(contactName));
+
+  // Checkout/profile fullname + city: text only
+  if (checkoutFullname) checkoutFullname.addEventListener("input", () => allowOnlyLettersAndSpaces(checkoutFullname));
+  if (genericCity) genericCity.addEventListener("input", () => allowOnlyLettersAndSpaces(genericCity));
+
   if (signinEmail) {
     signinEmail.addEventListener("input", () => {
       checkForAdminWord(signinEmail);
@@ -765,28 +969,84 @@ if (signinForm) {
   signinForm.addEventListener("submit", async e => {
     e.preventDefault();
     signinError.textContent = "";
-    const email = document.getElementById("signinEmail").value.trim();
-    const password = document.getElementById("signinPassword").value.trim();
+    signinError.style.color = "red";
 
-    if (!email || !password) {
-      signinError.textContent = "All fields are required.";
-      return;
+    const emailInput = document.getElementById("signinEmail");
+    const passwordInput = document.getElementById("signinPassword");
+    const email = emailInput ? emailInput.value.trim() : "";
+    const password = passwordInput ? passwordInput.value.trim() : "";
+    const emailError = document.getElementById("signinEmailError");
+
+    if (emailError) emailError.textContent = "";
+
+    let hasError = false;
+
+    // Email validation
+    if (!email) {
+      hasError = true;
+      if (emailError) emailError.textContent = "Email is required.";
+    } else {
+      if (emailInput) {
+        validateEmail(emailInput);
+      }
+      const isGmail = email.toLowerCase().endsWith("@gmail.com");
+      if (!isGmail) {
+        hasError = true;
+        if (emailError) emailError.textContent = "Email must be a Gmail address (e.g., example@gmail.com).";
+      } else if (email.toLowerCase().includes("admin")) {
+        hasError = true;
+        if (emailError) emailError.textContent = "You cannot use the word 'admin' in email.";
+      } else if (emailInput) {
+        // Ensure email is already registered before attempting login
+        await checkEmailExists(emailInput);
+        if (emailError && emailError.textContent === "This email is not registered.") {
+          hasError = true;
+        }
+      }
     }
-    if (email.toLowerCase().includes("admin")) {
-      signinError.textContent = "You cannot use the word 'admin' in email.";
+
+    // Password validation
+    if (!password) {
+      hasError = true;
+      signinError.textContent = "Password is required.";
+    } else if (password.length < 6) {
+      hasError = true;
+      signinError.textContent = "Password must be at least 6 characters.";
+    }
+
+    if (hasError) {
+      if (!signinError.textContent) {
+        signinError.textContent = "Please fix the errors above and try again.";
+      }
       return;
     }
 
     try {
-      const { signInWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js");
-      await signInWithEmailAndPassword(window.firebaseAuth, email, password);
+      const { signInWithEmailAndPassword, getIdToken } = await import("https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js");
+      const userCredential = await signInWithEmailAndPassword(window.firebaseAuth, email, password);
+      const idToken = await getIdToken(userCredential.user);
+
+      // Call session endpoint to set cookie
+      const sessionResponse = await fetch('/.netlify/functions/session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ idToken }),
+      });
+
+      if (!sessionResponse.ok) {
+        throw new Error('Failed to establish session');
+      }
+
       signinError.style.color = "green";
       signinError.textContent = "Signed in successfully!";
       signinForm.reset();
       console.log("Redirecting to index.html after sign-in");
       window.location.href = "index.html";
     } catch (error) {
-      signinError.textContent = error.message;
+      signinError.style.color = "red";
+      signinError.textContent = error.message || "Login failed. Please try again.";
     }
   });
 }
@@ -799,7 +1059,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupNavigation();
   setupCatalogueFilters();
   setupCartFunctionality();
-  setupImageZoom();
+  // Image zoom is now handled purely with simple CSS hover scale,
+  // so we no longer need the complex JS zoom/drag behaviour.
   setupScrollAnimations();
   setupScrollNavigation();
   injectShopNowButtons();
@@ -813,6 +1074,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById('wishlist-grid')) {
     renderWishlist();
   }
+
+  // Initialize cookie consent banner
+  initCookieConsentBanner();
 });
 
 function setupNavigation() {
@@ -996,104 +1260,10 @@ function showCartNotification(name){
   setTimeout(()=> notification.remove(), 1800);
 }
 
- function setupImageZoom() {
-  document.querySelectorAll(".product-card").forEach(card => {
-    const img = card.querySelector("img");
-    const zoomInBtn = card.querySelector(".zoom-in");
-    const zoomOutBtn = card.querySelector(".zoom-out");
-    if (!img) return;
-
-    let scale = 1;
-    let isDragging = false;
-    let startX, startY;
-    let currentX = 0, currentY = 0;
-    const minScale = 1;
-    const maxScale = 3;
-    const step = 0.2; // zoom increment for buttons
-
-    // --- Helper function to update transform ---
-    function updateTransform() {
-      img.style.transform = `scale(${scale}) translate(${currentX}px, ${currentY}px)`;
-    }
-
-    // --- Zoom buttons ---
-    if (zoomInBtn) {
-      zoomInBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        scale = Math.min(scale + step, maxScale);
-        // Adjust currentX/Y to prevent image going out of bounds after scaling
-        const maxX = (scale - 1) * img.width / scale;
-        const maxY = (scale - 1) * img.height / scale;
-        currentX = Math.min(Math.max(currentX, -maxX), 0);
-        currentY = Math.min(Math.max(currentY, -maxY), 0);
-        updateTransform();
-      });
-    }
-
-    if (zoomOutBtn) {
-      zoomOutBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        scale = Math.max(scale - step, minScale);
-        const maxX = (scale - 1) * img.width / scale;
-        const maxY = (scale - 1) * img.height / scale;
-        currentX = Math.min(Math.max(currentX, -maxX), 0);
-        currentY = Math.min(Math.max(currentY, -maxY), 0);
-        updateTransform();
-      });
-    }
-
-    // --- Mouse wheel zoom ---
-    img.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const zoomSpeed = 0.001;
-      scale += e.deltaY * -zoomSpeed;
-      scale = Math.min(Math.max(scale, minScale), maxScale);
-
-      const maxX = (scale - 1) * img.width / scale;
-      const maxY = (scale - 1) * img.height / scale;
-      currentX = Math.min(Math.max(currentX, -maxX), 0);
-      currentY = Math.min(Math.max(currentY, -maxY), 0);
-
-      updateTransform();
-    });
-
-    // --- Dragging ---
-    img.addEventListener('mousedown', (e) => {
-      isDragging = true;
-      startX = e.clientX - currentX;
-      startY = e.clientY - currentY;
-      img.style.cursor = 'grabbing';
-    });
-
-    window.addEventListener('mouseup', () => {
-      isDragging = false;
-      img.style.cursor = 'grab';
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-
-      currentX = e.clientX - startX;
-      currentY = e.clientY - startY;
-
-      const maxX = (scale - 1) * img.width / scale;
-      const maxY = (scale - 1) * img.height / scale;
-      currentX = Math.min(Math.max(currentX, -maxX), 0);
-      currentY = Math.min(Math.max(currentY, -maxY), 0);
-
-      updateTransform();
-    });
-
-    // --- Optional: Reset on click outside zoom-controls ---
-    img.addEventListener("click", e => {
-      if (!e.target.closest(".zoom-controls")) {
-        scale = 1;
-        currentX = 0;
-        currentY = 0;
-        updateTransform();
-      }
-    });
-  });
+// Legacy image zoom (wheel + drag + +/- buttons) removed.
+// We keep the function name so old calls don't break, but it does nothing now.
+function setupImageZoom() {
+  return;
 }
 
 function setupScrollAnimations() {
@@ -1248,9 +1418,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Display errors or submit
       if (!isValid) {
-        alert('Please fix the following errors:\n' + errors.join('\n'));
+        //  alert('Please fix the following errors:\n' + errors.join('\n'));
       } else {
-        alert('Form submitted successfully!');
+        //  alert('Form submitted successfully!');
         contactForm.reset();
         if (charCount) charCount.textContent = '0 / 256 characters';
       }
@@ -1479,7 +1649,7 @@ function filterProductsOnPage(query) {
 
       const text = getBlogText();
       if (!text) {
-        alert('No text found to read.');
+        //      alert('No text found to read.');
         return;
       }
 

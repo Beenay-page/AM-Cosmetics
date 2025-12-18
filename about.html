@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,59 +9,64 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
     <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
 </head>
+
 <body>
     <!-- Header -->
     <header>
-    <div class="nav-container">
-        <!-- Logo -->
-        <div class="logo-section">
-            <img src="images/logo.svg" alt="AM Cosmetic Logo" class="logo">
-            <h1>Al-Abid Cosmetics</h1>
-        </div>
+        <div class="nav-container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="images/logo.svg" alt="AM Cosmetic Logo" class="logo">
+                <h1>Al-Abid Cosmetics</h1>
+            </div>
 
-        <!-- Search Bar -->
+            <!-- Search Bar -->
             <div class="header-search">
                 <input type="text" id="header-search-input" placeholder="Search products..." aria-label="Search">
                 <i class="fas fa-search search-icon-inside"></i>
             </div>
-        <!-- Icons on right -->
-        <div class="icons">
-            <!-- Hamburger menu -->
-            <div id="menu-btn" title="manu" class="fas fa-bars"></div>
-            <!-- Heart icon -->
-            <a href="products.html" title="best-selller" class="fas fa-heart"></a>
-            <!-- Shopping cart -->
-            <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
-            <!-- User icon -->
-            <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+            <!-- Icons on right -->
+            <div class="icons">
+                <!-- Hamburger menu -->
+                <div id="menu-btn" title="manu" class="fas fa-bars"></div>
+                <!-- Heart icon -->
+                <a href="products.html" title="best-selller" class="fas fa-heart"></a>
+                <!-- Shopping cart -->
+                <a href="cart.html" title="checkout" class="fas fa-shopping-cart"></a>
+                <!-- User login link and avatar -->
+                <a href="login_signup.html" id="user-login-link" class="user-login-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="profile.html" id="user-avatar" class="user-avatar" style="display: none;"></a>
+            </div>
         </div>
-    </div>
 
-    <!-- Vertical Sidebar -->
-    <nav class="hamburger-menu">
-        <div class="sidebar-header">
-            <!-- Background image placeholder -->
-            <div class="sidebar-bg"></div>
-        </div>
-        <ul class="sidebar-menu">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="index.html#best-sellers">Best-seller</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="index.html#blogs">Blog</a></li>
-        </ul>
-        <div id="close-hamburger-menu" class="fas fa-times"></div>
-    </nav>
+        <!-- Vertical Sidebar -->
+        <nav class="hamburger-menu">
+            <div class="sidebar-header">
+                <!-- Background image placeholder -->
+                <div class="sidebar-bg"></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#best-sellers">Best-seller</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html#blogs">Blog</a></li>
+            </ul>
+            <div id="close-hamburger-menu" class="fas fa-times"></div>
+        </nav>
 
-    <!-- Overlay for navbar -->
-    <div class="navbar-overlay"></div>
-</header>
+        <!-- Overlay for navbar -->
+        <div class="navbar-overlay"></div>
+    </header>
 
-<main>
+    <main>
 
-    <!--
+        <!--
     <header>
         <div class="nav-container">
             <div class="logo-section">
@@ -78,122 +84,137 @@
     </header>
 
     -->
-    
-    <!-- About Section -->
-    <section class="about">
-        <div class="container">
-            <h1 class="section-title">About Al-Abid Cosmetics</h1>
-            
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>Our Story</h2>
-                    <p>Founded in 1989, Al-Abid Cosmetics has been dedicated to providing premium beauty and cosmetic products that enhance natural beauty and boost confidence. Our journey began with a simple vision: to create high-quality, affordable cosmetics that cater to diverse beauty needs.</p>
-                    
-                    <p>Over the years, we have grown from a small local business to a trusted brand serving thousands of satisfied customers worldwide. Our commitment to quality, innovation, and customer satisfaction has been the cornerstone of our success.</p>
-                    
-                    <h2>Our Mission</h2>
-                    <p>At Al-Abid Cosmetics, our mission is to empower individuals to express their unique beauty through our carefully curated collection of premium beauty products. We believe that everyone deserves to feel confident and beautiful, regardless of their background or budget.</p>
-                    
-                    <h2>Our Values</h2>
-                    <ul>
-                        <li><strong>Quality:</strong> We never compromise on the quality of our products</li>
-                        <li><strong>Innovation:</strong> Constantly evolving to meet changing beauty trends</li>
-                        <li><strong>Customer Focus:</strong> Your satisfaction is our top priority</li>
-                        <li><strong>Affordability:</strong> Premium products at accessible prices</li>
-                        <li><strong>Sustainability:</strong> Committed to eco-friendly practices</li>
-                    </ul>
-                    
-                    <h2>Our Products</h2>
-                    <p>We specialize in a wide range of beauty and cosmetic products including:</p>
-                    <ul>
-                        <li>Luxury perfumes and fragrances</li>
-                        <li>Pure essential oils for aromatherapy</li>
-                        <li>Premium nail paints and nail care products</li>
-                        <li>Skincare solutions including moisturizers and vaseline</li>
-                        <li>Makeup and beauty accessories</li>
-                    </ul>
-                </div>
-                
-                <div class="about-image">
-                    <img src="images/store.jpg" alt="Al-Abid Cosmetics Store">
-                </div>
-            </div>
-            
-            <div class="team-section">
-                <h2>Meet Our Team</h2>
-                <div class="team-list">
-                    <div class="team-member-left">
-                        <img src="images/pic1.jpg" alt="CEO" class="team-image-left">
-                        <div class="team-info">
-                            <h3>Abid Ali</h3>
-                            <p class="position">Founder & CEO</p>
-                            <p class="description">Beauty industry expert with 35+ years of experience</p>
-                        </div>
-                    </div>
-                    <div class="team-member-left">
-                        <img src="images/pic2.jpg" alt="Creative Director" class="team-image-left">
-                        <div class="team-info">
-                            <h3>Hamid Ali</h3>
-                            <p class="position">Creative Director</p>
-                            <p class="description">Passionate about creating innovative beauty solutions</p>
-                        </div>
-                    </div>
-                    <div class="team-member-left">
-                        <img src="images/pic3.jpg" alt="Quality Manager" class="team-image-left">
-                        <div class="team-info">
-                            <h3>Muhammad Umar</h3>
-                            <p class="position">Quality Manager</p>
-                            <p class="description">Ensuring every product meets our high standards</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Al-Abid Cosmetics</h3>
-                    <p>Premium beauty products for your daily needs</p>
+        <!-- About Section -->
+        <section class="about">
+            <div class="container">
+                <h1 class="section-title">About Al-Abid Cosmetics</h1>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>Founded in 1989, Al-Abid Cosmetics has been dedicated to providing premium beauty and
+                            cosmetic products that enhance natural beauty and boost confidence. Our journey began with a
+                            simple vision: to create high-quality, affordable cosmetics that cater to diverse beauty
+                            needs.</p>
+
+                        <p>Over the years, we have grown from a small local business to a trusted brand serving
+                            thousands of satisfied customers worldwide. Our commitment to quality, innovation, and
+                            customer satisfaction has been the cornerstone of our success.</p>
+
+                        <h2>Our Mission</h2>
+                        <p>At Al-Abid Cosmetics, our mission is to empower individuals to express their unique beauty
+                            through our carefully curated collection of premium beauty products. We believe that
+                            everyone deserves to feel confident and beautiful, regardless of their background or budget.
+                        </p>
+
+                        <h2>Our Values</h2>
+                        <ul>
+                            <li><strong>Quality:</strong> We never compromise on the quality of our products</li>
+                            <li><strong>Innovation:</strong> Constantly evolving to meet changing beauty trends</li>
+                            <li><strong>Customer Focus:</strong> Your satisfaction is our top priority</li>
+                            <li><strong>Affordability:</strong> Premium products at accessible prices</li>
+                            <li><strong>Sustainability:</strong> Committed to eco-friendly practices</li>
+                        </ul>
+
+                        <h2>Our Products</h2>
+                        <p>We specialize in a wide range of beauty and cosmetic products including:</p>
+                        <ul>
+                            <li>Luxury perfumes and fragrances</li>
+                            <li>Pure essential oils for aromatherapy</li>
+                            <li>Premium nail paints and nail care products</li>
+                            <li>Skincare solutions including moisturizers and vaseline</li>
+                            <li>Makeup and beauty accessories</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-image">
+                        <img src="images/store.jpg" alt="Al-Abid Cosmetics Store">
+                    </div>
                 </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="products.html">Catalogue</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h3>Contact Info</h3>
-                    <p>Email: abidail1079@gmail.com</p>
-                    <p>Phone: +92 107935547</p>
-                    <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
-                            <i class="fab fa-facebook"></i>
-                        </a>
-                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
-                            <i class="fab fa-youtube"></i>
-                        </a>
+
+                <div class="team-section">
+                    <h2>Meet Our Team</h2>
+                    <div class="team-list">
+                        <div class="team-member-left">
+                            <img src="images/pic1.jpg" alt="CEO" class="team-image-left">
+                            <div class="team-info">
+                                <h3>Abid Ali</h3>
+                                <p class="position">Founder & CEO</p>
+                                <p class="description">Beauty industry expert with 35+ years of experience</p>
+                            </div>
+                        </div>
+                        <div class="team-member-left">
+                            <img src="images/pic2.jpg" alt="Creative Director" class="team-image-left">
+                            <div class="team-info">
+                                <h3>Hamid Ali</h3>
+                                <p class="position">Creative Director</p>
+                                <p class="description">Passionate about creating innovative beauty solutions</p>
+                            </div>
+                        </div>
+                        <div class="team-member-left">
+                            <img src="images/pic3.jpg" alt="Quality Manager" class="team-image-left">
+                            <div class="team-info">
+                                <h3>Muhammad Umar</h3>
+                                <p class="position">Quality Manager</p>
+                                <p class="description">Ensuring every product meets our high standards</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+        </section>
 
-    <script type="module" src="script.js"></script>
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Al-Abid Cosmetics</h3>
+                        <p>Premium beauty products for your daily needs</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="products.html">Catalogue</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Info</h3>
+                        <p>Email: abidail1079@gmail.com</p>
+                        <p>Phone: +92 107935547</p>
+                        <div class="footer-social-icons">
+                            <a href="https://www.instagram.com/alabidcosmetics" target="_blank"
+                                rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Facebook" aria-label="Follow us on Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Twitter" aria-label="Follow us on Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="YouTube" aria-label="Subscribe to our YouTube channel">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Al-Abid Cosmetics. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
 </body>
+
+<script type="module" src="cookie-consent.js"></script>
+<script type="module" src="script.js"></script>
+
 </html>

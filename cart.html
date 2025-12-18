@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,12 +10,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
+
 <body>
 
     <!-- Advertisement Banner -->
     <div class="ad-banner">
         <div class="ad-content">
-            <span class="ad-text">🎉 LIMITED TIME OFFER: Get 30% OFF on all perfumes and skincare products! Use code: MYSTIC30</span>
+            <span class="ad-text">🎉 LIMITED TIME OFFER: Get 30% OFF on all perfumes and skincare products! Use code:
+                MYSTIC30</span>
         </div>
     </div>
 
@@ -41,8 +44,11 @@
                 <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
                 <!-- Shopping cart -->
                 <a href="cart.html" title="cart" class="fas fa-shopping-cart active"></a>
-                <!-- User icon -->
-                <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+                <!-- User login link and avatar -->
+                <a href="login_signup.html" id="user-login-link" class="user-login-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="profile.html" id="user-avatar" class="user-avatar" style="display: none;"></a>
             </div>
         </div>
 
@@ -115,11 +121,12 @@
                                 <span>Total</span>
                                 <span id="cart-total">Rs. 0.00</span>
                             </div>
-                            <button id="checkout-btn" class="btn checkout-btn" disabled>
+                            <button id="checkout-btn" class="btn checkout-btn">
                                 <i class="fas fa-credit-card"></i> Proceed to Checkout
                             </button>
                             <div class="cart-actions">
-                                <a href="products.html" class="btn-secondary">Continue Shopping</a>
+                                <a href="index.html" class="btn-secondary">Continue Shopping</a>
+                                <a href="orders.html" class="btn-secondary">View My Orders</a>
                                 <button id="clear-cart-btn" class="btn-danger">Clear Cart</button>
                             </div>
                         </div>
@@ -151,16 +158,20 @@
                     <p>Email: abidail1079@gmail.com</p>
                     <p>Phone: +92 107935547</p>
                     <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="Instagram" aria-label="Follow us on Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
+                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="Facebook" aria-label="Follow us on Facebook">
                             <i class="fab fa-facebook"></i>
                         </a>
-                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
+                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="Twitter" aria-label="Follow us on Twitter">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
+                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="YouTube" aria-label="Subscribe to our YouTube channel">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
@@ -193,6 +204,10 @@
     <script type="module" src="firebase.js"></script>
     <script type="module" src="db-utils.js"></script>
     <script type="module" src="js/cart.js"></script>
+    <script type="module" src="cookie-consent.js"></script>
     <script type="module" src="script.js"></script>
+
+
 </body>
+
 </html>

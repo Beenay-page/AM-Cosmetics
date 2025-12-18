@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
+
 <body>
 
     <!-- Header -->
@@ -29,12 +31,17 @@
             <!-- Icons on right -->
             <div class="icons">
                 <!-- Hamburger menu -->
-            <div id="menu-btn" title="manu" class="fas fa-bars"></div>                <!-- Heart icon -->
-                <a href="products.html" title="best-seller" class="fas fa-heart"></a>
+                <div id="menu-btn" title="menu" class="fas fa-bars"></div>
+                <!-- Heart icon points to wishlist -->
+                <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
                 <!-- Shopping cart -->
-                <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
-                <!-- User icon -->
-                <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+                <a href="cart.html" title="cart" class="fas fa-shopping-cart"></a>
+                <!-- User login link and avatar -->
+                <a href="login_signup.html" id="user-login-link" class="user-login-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="profile.html" id="user-avatar" class="user-avatar" style="display: none;"></a>
+
             </div>
         </div>
 
@@ -96,16 +103,20 @@
                         <p>Email: abidail1079@gmail.com</p>
                         <p>Phone: +92 107935547</p>
                         <div class="footer-social-icons">
-                            <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                            <a href="https://www.instagram.com/alabidcosmetics" target="_blank"
+                                rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
                                 <i class="fab fa-instagram"></i>
                             </a>
-                            <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
+                            <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Facebook" aria-label="Follow us on Facebook">
                                 <i class="fab fa-facebook"></i>
                             </a>
-                            <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
+                            <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="Twitter" aria-label="Follow us on Twitter">
                                 <i class="fab fa-twitter"></i>
                             </a>
-                            <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
+                            <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                                title="YouTube" aria-label="Subscribe to our YouTube channel">
                                 <i class="fab fa-youtube"></i>
                             </a>
                         </div>
@@ -117,6 +128,9 @@
             </div>
         </footer>
 
-        <script type="module" src="script.js"></script>
+
 </body>
+<script type="module" src="cookie-consent.js"></script>
+<script type="module" src="script.js"></script>
+
 </html>

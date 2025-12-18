@@ -3,18 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <title>Admin Login - Al Abid Cosmetic</title>
+  
+  <link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='60'%3E🛡️%3C/text%3E%3C/svg%3E">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="../admin_folder/css/style.css">
 </head>
 <body>
   <div class="auth-container">
     <h2>Admin Login</h2>
-        <form id="admin-login-form" autocomplete="off">
+    <form id="admin-login-form" autocomplete="off">
       <label>Email</label>
-      <input type="email" placeholder="Enter Admin Email" id="admin-email" autocomplete="off" autocorrect="off" autocapitalize="none" oninput="checkForAdminWord(this)" required>
+      <input
+        type="email"
+        placeholder="Enter Email"
+        id="admin-email"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="none"
+        required
+      >
       <label>Password</label>
       <div class="password-container">
-        <input type="password" placeholder="Admin Password" id="admin-password" autocomplete="off" autocorrect="off" autocapitalize="none" required>
+        <input
+          type="password"
+          placeholder="Password"
+          id="admin-password"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+          required
+        >
         <i class="fas fa-eye toggle-password" data-target="admin-password"></i>
       </div>
       <button type="submit" class="btn">Login</button>
@@ -28,7 +48,8 @@
 
   <script>
     const auth = firebase.auth();
-    const adminEmail = "malaikaashfaq.official@gmail.com"; // only your admin account
+     const adminEmail = "malaikaashfaq.official@gmail.com"; // only your admin account
+
 
     // For development/testing, page is visible by default
     // In production, hide and show only on Ctrl+Shift+A
@@ -49,15 +70,19 @@
       }
     });
 
-    // Function to check for "admin" word
-    function checkForAdminWord(input) {
-      const value = input.value.toLowerCase();
-      if (value.includes("admin")) {
-        input.setCustomValidity("You cannot use the word 'admin' in email.");
-        input.reportValidity();
-      } else {
-        input.setCustomValidity("");
-      }
+    // Basic email validation
+    function validateEmail(email) {
+      if (!email) return "Email is required.";
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!pattern.test(email)) return "Please enter a valid email address.";
+      return "";
+    }
+
+    // Basic password validation
+    function validatePassword(password) {
+      if (!password) return "Password is required.";
+      if (password.length < 6) return "Password must be at least 6 characters.";
+      return "";
     }
 
     // Toggle password visibility
@@ -75,13 +100,19 @@
       const email = document.getElementById("admin-email").value.trim();
       const password = document.getElementById("admin-password").value.trim();
 
-      if (!email || !password) {
-        document.getElementById("errorMsg").textContent = "All fields are required.";
+      const errorElement = document.getElementById("errorMsg");
+      errorElement.textContent = "";
+
+      const emailError = validateEmail(email);
+      const passwordError = validatePassword(password);
+
+      if (emailError) {
+        errorElement.textContent = emailError;
         return;
       }
 
-      if (email.toLowerCase().includes("admin")) {
-        document.getElementById("errorMsg").textContent = "You cannot use the word 'admin' in email.";
+      if (passwordError) {
+        errorElement.textContent = passwordError;
         return;
       }
 
@@ -89,7 +120,7 @@
         .then((userCred) => {
           const user = userCred.user;
           if (user.email === adminEmail) {
-            window.location.href = "admindashboard.html";
+            window.location.href = "dashboard.html";
           } else {
             document.getElementById("errorMsg").textContent = "Access denied: not an admin.";
             auth.signOut();

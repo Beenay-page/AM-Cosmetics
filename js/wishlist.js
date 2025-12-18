@@ -1,5 +1,23 @@
 import { auth } from '../firebase.js';
 import { getCurrentUserData, updateUserProfile } from '../db-utils.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
+
+// Check session but don't redirect immediately - wait for Firebase Auth
+async function checkSession() {
+    try {
+        const response = await fetch('/.netlify/functions/validate-session');
+        if (response.status === 401) {
+            // Don't redirect immediately - wait for Firebase Auth to restore session
+            console.warn('Session cookie expired, checking Firebase Auth state...');
+            return false;
+        }
+        return true;
+    } catch (error) {
+        console.error('Session validation failed (wishlist):', error);
+        // Don't redirect on network errors - let Firebase Auth handle it
+        return false;
+    }
+}
 
 class WishlistManager {
     constructor() {
@@ -9,17 +27,36 @@ class WishlistManager {
     }
 
     async init() {
-        // Check authentication
-        if (!auth.currentUser) {
-            this.showToast('Please login to view your wishlist', 'error');
-            window.location.href = 'login_signup.html';
-            return;
-        }
+        // Wait for Firebase Auth to restore the session (persistence)
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // User is authenticated - re-establish session cookie if needed
+                try {
+                    const idToken = await user.getIdToken();
+                    await fetch('/.netlify/functions/session', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ idToken }),
+                    });
+                    console.log('✅ Session cookie re-established');
+                } catch (error) {
+                    console.warn('⚠️ Could not re-establish session cookie, but user is authenticated:', error);
+                }
 
-        this.setupEventListeners();
-        await this.loadWishlist();
-        this.renderWishlist();
-        this.updateWishlistStats();
+                this.setupEventListeners();
+                await this.loadWishlist();
+                this.renderWishlist();
+                this.updateWishlistStats();
+            } else {
+                // Only redirect if we're sure there's no user (after auth state is determined)
+                setTimeout(() => {
+                    if (!auth.currentUser) {
+                        this.showToast('Please login to view your wishlist', 'error');
+                        window.location.href = 'login_signup.html';
+                    }
+                }, 1000);
+            }
+        });
     }
 
     setupEventListeners() {
@@ -381,7 +418,8 @@ class WishlistManager {
 }
 
 // Initialize wishlist manager when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    await checkSession();
     new WishlistManager();
 });
 

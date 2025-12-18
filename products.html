@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
     <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> -->
 </head>
 
@@ -33,12 +34,15 @@
             <!-- Icons on right -->
             <div class="icons">
                 <!-- Hamburger menu -->
-            <div id="menu-btn" title="manu" class="fas fa-bars"></div>                <!-- Heart icon -->
+                <div id="menu-btn" title="manu" class="fas fa-bars"></div> <!-- Heart icon -->
                 <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
                 <!-- Shopping cart -->
-                <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
-                <!-- User icon -->
-                <a id="user-btn" href="login_signup.html" title="Login / Signup"><i class="fas fa-user-circle"></i></a>
+                <a href="cart.html" title="checkout" class="fas fa-shopping-cart"></a>
+                <!-- User login link and avatar -->
+                <a href="login_signup.html" id="user-login-link" class="user-login-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="profile.html" id="user-avatar" class="user-avatar" style="display: none;"></a>
             </div>
         </div>
 
@@ -898,8 +902,8 @@
                 </div>
             </div>
         </footer>
-
-        <script type="module" src="script.js"></script>
 </body>
+<script type="module" src="cookie-consent.js"></script>
+<script type="module" src="script.js"></script>
 
 </html>

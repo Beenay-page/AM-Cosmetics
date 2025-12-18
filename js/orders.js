@@ -1,5 +1,22 @@
 import { auth } from '../firebase.js';
 import { getUserOrders, updateOrderStatus, createOrder } from '../db-utils.js';
+import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
+
+async function checkSession() {
+    try {
+        const response = await fetch('/.netlify/functions/validate-session');
+        if (response.status === 401) {
+            // Don't redirect immediately - wait for Firebase Auth to restore session
+            console.warn('Session cookie expired, checking Firebase Auth state...');
+            return false;
+        }
+        return true;
+    } catch (error) {
+        console.error('Session validation failed:', error);
+        // Don't redirect on network errors - let Firebase Auth handle it
+        return false;
+    }
+}
 
 class OrdersManager {
     constructor() {
@@ -9,17 +26,36 @@ class OrdersManager {
     }
 
     async init() {
-        // Check authentication
-        if (!auth.currentUser) {
-            this.showToast('Please login to view your orders', 'error');
-            window.location.href = 'login_signup.html';
-            return;
-        }
+        // Wait for Firebase Auth to restore the session (persistence)
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // User is authenticated - re-establish session cookie if needed
+                try {
+                    const idToken = await user.getIdToken();
+                    await fetch('/.netlify/functions/session', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ idToken }),
+                    });
+                    console.log('✅ Session cookie re-established');
+                } catch (error) {
+                    console.warn('⚠️ Could not re-establish session cookie, but user is authenticated:', error);
+                }
 
-        this.setupEventListeners();
-        await this.loadOrders();
-        this.renderOrders();
-        this.updateOrdersStats();
+                this.setupEventListeners();
+                await this.loadOrders();
+                this.renderOrders();
+                this.updateOrdersStats();
+            } else {
+                // Only redirect if we're sure there's no user (after auth state is determined)
+                setTimeout(() => {
+                    if (!auth.currentUser) {
+                        this.showToast('Please login to view your orders', 'error');
+                        window.location.href = 'login_signup.html';
+                    }
+                }, 1000);
+            }
+        });
     }
 
     setupEventListeners() {
@@ -29,22 +65,6 @@ class OrdersManager {
                 this.setFilter(e.target.dataset.status);
             });
         });
-
-        // Close modal
-        const closeModal = document.getElementById('close-order-modal');
-        if (closeModal) {
-            closeModal.addEventListener('click', () => this.closeOrderModal());
-        }
-
-        // Close modal when clicking outside
-        const modal = document.getElementById('order-modal');
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    this.closeOrderModal();
-                }
-            });
-        }
     }
 
     async loadOrders() {
@@ -101,26 +121,56 @@ class OrdersManager {
                         <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span>
                     </div>
                 </div>
-                <div class="order-items">
-                    ${order.items.slice(0, 3).map(item => `
-                        <div class="order-item-preview">
+                
+                <!-- Order Summary -->
+                <div class="order-summary-inline">
+                    <div class="summary-info">
+                        <span><strong>Order ID:</strong> ${order.id}</span>
+                        <span><strong>Total Items:</strong> ${order.items.reduce((sum, item) => sum + (item.qty || 1), 0)}</span>
+                    </div>
+                </div>
+
+                <!-- All Order Items -->
+                <div class="order-items-full">
+                    <h5 class="order-items-title">Items Ordered</h5>
+                    ${order.items.map(item => `
+                        <div class="order-item-full">
                             <img src="${item.img || 'images/placeholder.jpg'}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
-                            <div class="item-info">
-                                <span class="item-name">${item.name}</span>
-                                <span class="item-qty">Qty: ${item.qty}</span>
+                            <div class="item-details-full">
+                                <h6>${item.name}</h6>
+                                <div class="item-meta-full">
+                                    <span>Quantity: ${item.qty || 1}</span>
+                                    <span>Price: Rs. ${((item.price || 0) / 100).toFixed(2)}</span>
+                                    <span>Subtotal: Rs. ${(((item.price || 0) / 100) * (item.qty || 1)).toFixed(2)}</span>
+                                </div>
                             </div>
                         </div>
                     `).join('')}
-                    ${order.items.length > 3 ? `<span class="more-items">+${order.items.length - 3} more</span>` : ''}
                 </div>
+
+                ${order.shippingAddress ? `
+                    <div class="shipping-info-inline">
+                        <h5><i class="fas fa-map-marker-alt"></i> Shipping Address</h5>
+                        <p>${order.shippingAddress.name}<br>
+                        ${order.shippingAddress.address}<br>
+                        ${order.shippingAddress.city}, ${order.shippingAddress.postalCode}<br>
+                        Phone: ${order.shippingAddress.phone}</p>
+                    </div>
+                ` : ''}
+
+                ${order.trackingNumber ? `
+                    <div class="tracking-info-inline">
+                        <h5><i class="fas fa-truck"></i> Tracking Information</h5>
+                        <p><strong>Tracking Number:</strong> ${order.trackingNumber}</p>
+                        ${order.carrier ? `<p><strong>Carrier:</strong> ${order.carrier}</p>` : ''}
+                    </div>
+                ` : ''}
+
                 <div class="order-footer">
                     <div class="order-total">
                         <span>Total: Rs. ${(order.total / 100).toFixed(2)}</span>
                     </div>
                     <div class="order-actions">
-                        <button class="btn-secondary view-details-btn" data-order-id="${order.id}">
-                            <i class="fas fa-eye"></i> View Details
-                        </button>
                         ${this.getOrderActions(order)}
                     </div>
                 </div>
@@ -146,14 +196,6 @@ class OrdersManager {
     }
 
     setupOrderListeners() {
-        // View details buttons
-        document.querySelectorAll('.view-details-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const orderId = e.target.closest('.view-details-btn').dataset.orderId;
-                this.showOrderDetails(orderId);
-            });
-        });
-
         // Cancel order buttons
         document.querySelectorAll('.cancel-order-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -169,86 +211,6 @@ class OrdersManager {
                 this.reorder(orderId);
             });
         });
-    }
-
-    showOrderDetails(orderId) {
-        const order = this.orders.find(o => o.id === orderId);
-        if (!order) return;
-
-        const modal = document.getElementById('order-modal');
-        const content = document.getElementById('order-details-content');
-
-        content.innerHTML = `
-            <div class="order-details">
-                <div class="order-summary">
-                    <h4>Order Summary</h4>
-                    <div class="summary-row">
-                        <span>Order ID:</span>
-                        <span>${order.id}</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Date:</span>
-                        <span>${this.formatDate(order.createdAt)}</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Status:</span>
-                        <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Total Items:</span>
-                        <span>${order.items.reduce((sum, item) => sum + item.qty, 0)}</span>
-                    </div>
-                    <div class="summary-row total-row">
-                        <span>Total Amount:</span>
-                        <span>Rs. ${(order.total / 100).toFixed(2)}</span>
-                    </div>
-                </div>
-
-                <div class="order-items-details">
-                    <h4>Items Ordered</h4>
-                    ${order.items.map(item => `
-                        <div class="detailed-order-item">
-                            <div class="item-image">
-                                <img src="${item.img || 'images/placeholder.jpg'}" alt="${item.name}" onerror="this.src='images/placeholder.jpg'">
-                            </div>
-                            <div class="item-details">
-                                <h5>${item.name}</h5>
-                                <div class="item-meta">
-                                    <span>Quantity: ${item.qty}</span>
-                                    <span>Price: Rs. ${(item.price / 100).toFixed(2)}</span>
-                                    <span>Subtotal: Rs. ${((item.price / 100) * item.qty).toFixed(2)}</span>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-
-                ${order.shippingAddress ? `
-                    <div class="shipping-info">
-                        <h4>Shipping Address</h4>
-                        <p>${order.shippingAddress.name}<br>
-                        ${order.shippingAddress.address}<br>
-                        ${order.shippingAddress.city}, ${order.shippingAddress.postalCode}<br>
-                        Phone: ${order.shippingAddress.phone}</p>
-                    </div>
-                ` : ''}
-
-                ${order.trackingNumber ? `
-                    <div class="tracking-info">
-                        <h4>Tracking Information</h4>
-                        <p>Tracking Number: ${order.trackingNumber}</p>
-                        ${order.carrier ? `<p>Carrier: ${order.carrier}</p>` : ''}
-                    </div>
-                ` : ''}
-            </div>
-        `;
-
-        modal.classList.add('show');
-    }
-
-    closeOrderModal() {
-        const modal = document.getElementById('order-modal');
-        modal.classList.remove('show');
     }
 
     async cancelOrder(orderId) {
@@ -331,5 +293,6 @@ class OrdersManager {
 
 // Initialize orders manager when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
+    checkSession();
     new OrdersManager();
 });

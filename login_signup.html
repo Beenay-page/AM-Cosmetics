@@ -504,10 +504,12 @@ label[for="confirmPassword"] {
     <div class="form-container sign-up">
       <form id="signupForm" autocomplete="off" novalidate>
         <h1>Create an Account</h1>
-        <label for="signupName">Name</label>
+        <label for="signupName">First Name</label>
         <input type="text" name="fakename" style="display:none;" autocomplete="off">
-        <input type="text" placeholder="Enter your name" id="signupName" autocomplete="no" required />
+        <input type="text" placeholder="Enter your Name" id="signupName" autocomplete="no" required />
         <p id="signupNameError" class="error-msg"></p>
+
+       
 
         <label for="signupEmail">Email</label>
         <input type="text" name="fakeemail" style="display:none;" autocomplete="off">
@@ -516,11 +518,12 @@ label[for="confirmPassword"] {
 
         <label for="signupPhone">Phone</label>
         <input type="text" name="fakephone" style="display:none;" autocomplete="off">
-        <input type="tel" placeholder="Enter your phone number" id="signupPhone" autocomplete="nope" required />
+        <input type="tel" placeholder="+92 3xx xxxxxxx" id="signupPhone" autocomplete="nope" required />
+        <p id="signupPhoneError" class="error-msg"></p>
 
-        <label for="signupAddress">Address</label>
+         <label for="signupAddress">Address</Address></label>
         <input type="text" name="fakeaddress" style="display:none;" autocomplete="off">
-        <input type="text" placeholder="Enter your address" id="signupAddress" autocomplete="nope" required />
+        <input type="text" placeholder="Enter your Address" id="signupAddress" autocomplete="nope" required />
 
         <label for="signupPassword">Password</label>
         <div class="password-container">

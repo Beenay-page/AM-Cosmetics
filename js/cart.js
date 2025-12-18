@@ -1,6 +1,20 @@
 import { auth } from '../firebase.js';
 import { saveCart, loadCart, getCurrentUserData } from '../db-utils.js';
 
+// Session check for cart page:
+// Guests are allowed to use a local cart; authenticated users get Firestore cart.
+// We only log problems here instead of redirecting to the login page.
+async function checkSession() {
+    try {
+        const response = await fetch('/.netlify/functions/validate-session');
+        if (response.status === 401) {
+            console.warn('Cart session not authenticated; using guest cart from localStorage.');
+        }
+    } catch (error) {
+        console.error('Session validation failed on cart page:', error);
+    }
+}
+
 class CartManager {
     constructor() {
         this.cart = [];
@@ -8,8 +22,8 @@ class CartManager {
     }
 
     async init() {
-        await this.loadCart();
         this.setupEventListeners();
+        await this.loadCart();
         this.renderCart();
         this.updateCartStats();
     }
@@ -183,10 +197,7 @@ class CartManager {
         document.getElementById('delivery-fee').textContent = deliveryFee === 0 ? 'Free' : `Rs. ${deliveryFee.toFixed(2)}`;
         document.getElementById('cart-total').textContent = `Rs. ${total.toFixed(2)}`;
 
-        const checkoutBtn = document.getElementById('checkout-btn');
-        if (checkoutBtn) {
-            checkoutBtn.disabled = this.cart.length === 0;
-        }
+
     }
 
     updateCartStats() {
@@ -198,11 +209,6 @@ class CartManager {
     }
 
     proceedToCheckout() {
-        if (this.cart.length === 0) {
-            this.showToast('Your cart is empty', 'error');
-            return;
-        }
-
         // Check if user is authenticated
         if (!auth.currentUser) {
             this.showToast('Please login to proceed to checkout', 'error');
@@ -241,6 +247,7 @@ class CartManager {
 
 // Initialize cart manager when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
+    checkSession();
     new CartManager();
 });
 

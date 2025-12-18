@@ -27,6 +27,10 @@ export async function getProducts(category = null, limitCount = null) {
     if (category) {
       q = query(q, where('category', '==', category));
     }
+    // Order by creation date (newest first) if no category filter
+    if (!category) {
+      q = query(q, orderBy('createdAt', 'desc'));
+    }
     if (limitCount) {
       q = query(q, limit(limitCount));
     }
@@ -34,7 +38,21 @@ export async function getProducts(category = null, limitCount = null) {
     return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error('Error getting products:', error);
-    return [];
+    // If orderBy fails (no index), try without it
+    try {
+      let q = collection(db, 'products');
+      if (category) {
+        q = query(q, where('category', '==', category));
+      }
+      if (limitCount) {
+        q = query(q, limit(limitCount));
+      }
+      const querySnapshot = await getDocs(q);
+      return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    } catch (fallbackError) {
+      console.error('Error getting products (fallback):', fallbackError);
+      return [];
+    }
   }
 }
 

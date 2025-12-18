@@ -42,9 +42,28 @@ let currentUser = null;
 let isEditMode = false;
 let originalFormData = {};
 
+// ==================== SESSION VALIDATION ====================
+async function checkSession() {
+    try {
+        const response = await fetch('/.netlify/functions/validate-session');
+        if (response.status === 401) {
+            // Don't redirect immediately - wait for auth state to check if user is logged in via Firebase
+            // Firebase Auth persistence should handle this
+            console.warn('Session cookie expired, but checking Firebase Auth state...');
+            return false;
+        }
+        return true;
+    } catch (error) {
+        console.error('Session validation failed:', error);
+        // Don't redirect on network errors - let Firebase Auth handle it
+        return false;
+    }
+}
+
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', function() {
     setupEventListeners();
+    // Check auth first, then session - Firebase Auth persistence will keep user logged in
     checkAuth();
 });
 
@@ -97,9 +116,24 @@ function setupEventListeners() {
 
 // ==================== AUTHENTICATION ====================
 function checkAuth() {
-    onAuthStateChanged(auth, (user) => {
+    // Wait for auth state to be determined (Firebase persists auth state automatically)
+    onAuthStateChanged(auth, async (user) => {
         if (user) {
             currentUser = user;
+            
+            // Re-establish session cookie if needed (Firebase Auth is valid, but session cookie might be expired)
+            try {
+                const idToken = await user.getIdToken();
+                await fetch('/.netlify/functions/session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ idToken }),
+                });
+                console.log('✅ Session cookie re-established');
+            } catch (error) {
+                console.warn('⚠️ Could not re-establish session cookie, but user is authenticated:', error);
+            }
+            
             loadUserProfile(user);
             loadUserOrders(user.uid);
 
@@ -110,6 +144,18 @@ function checkAuth() {
                 }
             });
         } else {
+            // Only redirect if we're sure there's no user (after auth state is determined)
+            // Give Firebase a moment to restore the session
+            setTimeout(() => {
+                if (!auth.currentUser) {
+                    window.location.href = 'login_signup.html';
+                }
+            }, 1000);
+        }
+    }, (error) => {
+        console.error('Auth state error:', error);
+        // Only redirect on actual auth errors, not on initial load
+        if (error.code !== 'auth/network-request-failed') {
             window.location.href = 'login_signup.html';
         }
     });

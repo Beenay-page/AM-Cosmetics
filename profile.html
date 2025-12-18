@@ -48,13 +48,13 @@
                         <i class="fas fa-user-circle"></i>
                     </div>
                     <div id="user-menu" class="user-menu">
-                        <a href="login_signup.html" id="login-signup-option" class="dropdown-item">
+                        <a href="login_signup.html" id="login-signup-option" class="user-dropdown-item">
                             <i class="fas fa-sign-in-alt"></i> Sign In
                         </a>
-                        <a href="profile.html" id="profile-option" class="dropdown-item" style="display: none;">
+                        <a href="profile.html" id="profile-option" class="user-dropdown-item" style="display: none;">
                             <i class="fas fa-user"></i> My Profile
                         </a>
-                        <a href="#" id="logout-option" class="dropdown-item" style="display: none;">
+                        <a href="#" id="logout-option" class="user-dropdown-item" style="display: none;">
                             <i class="fas fa-sign-out-alt"></i> Logout
                         </a>
                     </div>
@@ -139,12 +139,12 @@
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label for="first-name">First Name *</label>
-                                        <input type="text" id="first-name" name="firstName" readonly required>
+                                        <input type="text" placeholder="firstName" id="first-name" name="firstName" readonly required>
                                         <span class="error-message" id="firstName-error"></span>
                                     </div>
                                     <div class="form-group">
                                         <label for="last-name">Last Name *</label>
-                                        <input type="text" id="last-name" name="lastName" readonly required>
+                                        <input type="text" placeholder="lastName" id="last-name" name="lastName" readonly required>
                                         <span class="error-message" id="lastName-error"></span>
                                     </div>
                                 </div>
@@ -328,9 +328,13 @@
         </button>
     </div>
 
-    <script type="module" src="firebase.js"></script>
+    
+
+</body>
+<script type="module" src="firebase.js"></script>
     <script type="module" src="db-utils.js"></script>
     <script type="module" src="js/profile.js"></script>
+    <script type="module" src="cookie-consent.js"></script>
     <script type="module" src="script.js"></script>
-</body>
+
 </html>
