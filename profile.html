@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,12 +11,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Balmoral+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
+
 <body>
 
     <!-- Advertisement Banner -->
     <div class="ad-banner">
         <div class="ad-content">
-            <span class="ad-text">🎉 LIMITED TIME OFFER: Get 30% OFF on all perfumes and skincare products! Use code: MYSTIC30</span>
+            <span class="ad-text">🎉 LIMITED TIME OFFER: Get 30% OFF on all perfumes and skincare products! Use code:
+                MYSTIC30</span>
         </div>
     </div>
 
@@ -42,24 +45,14 @@
                 <a href="wishlist.html" title="wishlist" class="fas fa-heart"></a>
                 <!-- Shopping cart -->
                 <a href="checkout.html" title="checkout" class="fas fa-shopping-cart"></a>
-                <!-- User icon dropdown -->
-                <div id="user-dropdown" class="user-dropdown">
-                    <div id="user-btn" class="user-btn" title="User Menu">
-                        <i class="fas fa-user-circle"></i>
-                    </div>
-                    <div id="user-menu" class="user-menu">
-                        <a href="login_signup.html" id="login-signup-option" class="user-dropdown-item">
-                            <i class="fas fa-sign-in-alt"></i> Sign In
-                        </a>
-                        <a href="profile.html" id="profile-option" class="user-dropdown-item" style="display: none;">
-                            <i class="fas fa-user"></i> My Profile
-                        </a>
-                        <a href="#" id="logout-option" class="user-dropdown-item" style="display: none;">
-                            <i class="fas fa-sign-out-alt"></i> Logout
-                        </a>
-                    </div>
-                </div>
+
+                <!-- User login link and avatar -->
+                <a href="login_signup.html" id="user-login-link" class="user-login-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="profile.html" id="user-avatar" class="user-avatar" style="display: none;"></a>
             </div>
+        </div>
         </div>
 
         <!-- Vertical Sidebar -->
@@ -139,12 +132,14 @@
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label for="first-name">First Name *</label>
-                                        <input type="text" placeholder="firstName" id="first-name" name="firstName" readonly required>
+                                        <input type="text" placeholder="firstName" id="first-name" name="firstName"
+                                            readonly required>
                                         <span class="error-message" id="firstName-error"></span>
                                     </div>
                                     <div class="form-group">
                                         <label for="last-name">Last Name *</label>
-                                        <input type="text" placeholder="lastName" id="last-name" name="lastName" readonly required>
+                                        <input type="text" placeholder="lastName" id="last-name" name="lastName"
+                                            readonly required>
                                         <span class="error-message" id="lastName-error"></span>
                                     </div>
                                 </div>
@@ -166,7 +161,8 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="address">Address</label>
-                                    <textarea id="address" name="address" readonly placeholder="Your full address" rows="3"></textarea>
+                                    <textarea id="address" name="address" readonly placeholder="Your full address"
+                                        rows="3"></textarea>
                                     <span class="error-message" id="address-error"></span>
                                 </div>
                                 <div class="form-actions" id="form-actions" style="display: none;">
@@ -253,16 +249,20 @@
                     <p>Email: abidail1079@gmail.com</p>
                     <p>Phone: +92 107935547</p>
                     <div class="footer-social-icons">
-                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Follow us on Instagram">
+                        <a href="https://www.instagram.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="Instagram" aria-label="Follow us on Instagram">
                             <i class="fab fa-instagram"></i>
                         </a>
-                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Follow us on Facebook">
+                        <a href="https://www.facebook.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="Facebook" aria-label="Follow us on Facebook">
                             <i class="fab fa-facebook"></i>
                         </a>
-                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Follow us on Twitter">
+                        <a href="https://x.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="Twitter" aria-label="Follow us on Twitter">
                             <i class="fab fa-twitter"></i>
                         </a>
-                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Subscribe to our YouTube channel">
+                        <a href="https://www.youtube.com/alabidcosmetics" target="_blank" rel="noopener noreferrer"
+                            title="YouTube" aria-label="Subscribe to our YouTube channel">
                             <i class="fab fa-youtube"></i>
                         </a>
                     </div>
@@ -328,13 +328,13 @@
         </button>
     </div>
 
-    
+
 
 </body>
 <script type="module" src="firebase.js"></script>
-    <script type="module" src="db-utils.js"></script>
-    <script type="module" src="js/profile.js"></script>
-    <script type="module" src="cookie-consent.js"></script>
-    <script type="module" src="script.js"></script>
+<script type="module" src="db-utils.js"></script>
+<script type="module" src="js/profile.js"></script>
+<script type="module" src="cookie-consent.js"></script>
+<script type="module" src="script.js"></script>
 
 </html>

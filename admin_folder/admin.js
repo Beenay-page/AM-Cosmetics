@@ -273,6 +273,19 @@ function displayAdminProducts(products) {
     `;
   });
 
+  document.querySelectorAll("#products-table .edit-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const productId = e.target.dataset.id;
+      const product = products.find(doc => doc.id === productId).data();
+      document.getElementById("edit-product-name").value = product.name || "";
+      document.getElementById("edit-product-price").value = product.price || "";
+      document.getElementById("edit-product-category").value = product.category || "";
+      document.getElementById("edit-product-description").value = product.description || "";
+      document.getElementById("edit-product-form").dataset.productId = productId;
+      document.getElementById("edit-product-modal").classList.remove("hidden");
+    });
+  });
+
   document.querySelectorAll(".delete-btn").forEach(btn => {
     btn.addEventListener("click", (e) => {
       const productId = e.target.dataset.id;
@@ -299,7 +312,7 @@ function displayAdminOrders(orders) {
     tableBody.innerHTML += `
       <tr>
         <td>${doc.id}</td>
-        <td>${order.customerEmail || "N/A"}</td>
+        <td>${order.shipping?.email || "N/A"}</td>
         <td>$${((order.total || 0) / 100).toFixed(2)}</td>
         <td>
           <select class="status-select" data-id="${doc.id}">
@@ -569,5 +582,73 @@ document.addEventListener("DOMContentLoaded", () => {
         editUserModal.classList.add("hidden");
       })
       .catch(console.error);
+  });
+
+  // Edit product modal
+  const editProductModal = document.getElementById("edit-product-modal");
+  const closeEditProductModal = editProductModal.querySelector(".close");
+
+  closeEditProductModal.addEventListener("click", () => editProductModal.classList.add("hidden"));
+
+  // Edit product form
+  document.getElementById("edit-product-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+
+    try {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Updating Product...';
+
+      const formData = new FormData(e.target);
+      const productId = e.target.dataset.productId;
+      const updatedData = {
+        name: formData.get("name"),
+        price: parseFloat(formData.get("price")),
+        category: formData.get("category"),
+        description: formData.get("description"),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      };
+
+      const imageFile = formData.get("image");
+      if (imageFile && imageFile.size > 0) {
+        try {
+          if (!imageFile.type.startsWith('image/')) {
+            throw new Error('Please select an image file');
+          }
+          if (imageFile.size > 5 * 1024 * 1024) {
+            throw new Error('Image size must be less than 5MB');
+          }
+          updatedData.imageUrl = await fileToBase64(imageFile);
+          updatedData.image = updatedData.imageUrl;
+        } catch (error) {
+          console.error('Error processing image:', error);
+          alert('Error processing image: ' + (error.message || error));
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+          return;
+        }
+      }
+
+      if (!updatedData.name || !updatedData.price || !updatedData.category) {
+        alert('Please fill in all required fields (name, price, category)');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        return;
+      }
+
+      await updateProduct(productId, updatedData);
+
+      editProductModal.classList.add("hidden");
+      alert('Product updated successfully!');
+      loadAdminProducts(); // Refresh the products list
+      loadDashboardData(); // Update dashboard stats
+    } catch (error) {
+      console.error('Error updating product:', error);
+      alert('Error updating product: ' + (error.message || error));
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
   });
 });
